@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究生入学·专业基本功复习计划 — 杏林小筑</title>
+    <style>
+        :root {
+            --primary: #8B3A3A; --primary-light: #B55A5A;
+            --bg: #FDF8F0; --card: #FFFFFF; --text: #3C2415;
+            --text-light: #6B5344; --accent: #4A7C59; --accent-light: #E8F0E0;
+            --border: #E8DFD2; --shadow: 0 2px 16px rgba(60,36,21,.06);
+            --radius: 12px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+        nav { position:sticky; top:0; z-index:100; background:rgba(253,248,240,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:0 24px; }
+        .nav-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:60px; }
+        .nav-logo { font-size:1.2rem; font-weight:700; color:var(--primary); text-decoration:none; }
+        .nav-logo span { color:var(--accent); }
+        .nav-links { display:flex; gap:28px; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--text-light); font-size:.9rem; font-weight:500; }
+        .nav-links a:hover { color:var(--primary); }
+        .back-link { font-size:.85rem; color:var(--primary); text-decoration:none; }
+        .back-link:hover { text-decoration:underline; }
+
+        .hero { max-width:1100px; margin:0 auto; padding:60px 24px 40px; text-align:center; }
+        .hero-badge { display:inline-block; background:var(--accent-light); color:var(--accent); padding:5px 16px; border-radius:20px; font-size:.8rem; font-weight:600; margin-bottom:20px; }
+        .hero h1 { font-size:2.2rem; font-weight:800; color:var(--primary); margin-bottom:12px; }
+        .hero p { color:var(--text-light); max-width:640px; margin:0 auto; }
+
+        section { padding:60px 24px; }
+        .section-inner { max-width:1100px; margin:0 auto; }
+        .section-title { font-size:1.5rem; font-weight:700; color:var(--primary); margin-bottom:24px; display:flex; align-items:center; gap:10px; }
+        .section-divider { width:40px; height:3px; background:var(--accent); border-radius:2px; margin-bottom:32px; }
+
+        /* Overview Cards */
+        .overview-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:20px; margin-bottom:40px; }
+        .overview-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; }
+        .overview-card h3 { font-size:1.05rem; color:var(--primary); margin-bottom:8px; }
+        .overview-card .num { font-size:2rem; font-weight:800; color:var(--accent); }
+        .overview-card p { font-size:.85rem; color:var(--text-light); margin-top:4px; }
+
+        /* Week Plan */
+        .week { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:24px; overflow:hidden; }
+        .week-header { background:linear-gradient(135deg, var(--primary), var(--primary-light)); color:#fff; padding:18px 28px; display:flex; justify-content:space-between; align-items:center; }
+        .week-header h3 { font-size:1.15rem; }
+        .week-header .date { font-size:.85rem; opacity:.85; }
+        .week-body { padding:24px 28px; }
+        .day-group { margin-bottom:20px; padding-bottom:16px; border-bottom:1px dashed var(--border); }
+        .day-group:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+        .day-label { font-weight:700; color:var(--primary); font-size:.95rem; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+        .day-label .day-icon { display:inline-flex; width:28px; height:28px; background:var(--accent-light); border-radius:50%; align-items:center; justify-content:center; font-size:.8rem; }
+        .task-list { list-style:none; padding-left:36px; }
+        .task-list li { position:relative; padding:3px 0; font-size:.9rem; color:var(--text-light); }
+        .task-list li::before { content:""; position:absolute; left:-28px; top:10px; width:8px; height:8px; border-radius:50%; border:2px solid var(--accent); }
+        .task-list li.done::before { background:var(--accent); }
+        .task-tag { display:inline-block; font-size:.7rem; padding:1px 8px; border-radius:10px; margin-left:6px; font-weight:600; }
+        .tag-theory { background:#FDE8E8; color:#B53A3A; }
+        .tag-meridian { background:#E8F4FD; color:#3A7BB5; }
+        .tag-therapy { background:#F0F4FF; color:#4A6099; }
+        .tag-classics { background:#FFF8E7; color:#D4A853; }
+        .tag-tuina { background:#F0F8F0; color:#4A7C59; }
+
+        /* Tools Link */
+        .tools-bar { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+        .tool-link { display:inline-flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px 18px; text-decoration:none; color:var(--text); font-size:.9rem; font-weight:500; transition:all .2s; }
+        .tool-link:hover { border-color:var(--primary); box-shadow:var(--shadow); transform:translateY(-1px); }
+
+        /* Checklist */
+        .checklist { list-style:none; }
+        .checklist li { padding:8px 0; font-size:.9rem; color:var(--text-light); display:flex; align-items:flex-start; gap:8px; }
+        .checklist li .check { flex-shrink:0; width:20px; height:20px; border:2px solid var(--border); border-radius:4px; margin-top:2px; }
+
+        footer { text-align:center; padding:32px 24px; border-top:1px solid var(--border); color:var(--text-light); font-size:.8rem; }
+
+        @media (max-width:768px) {
+            .hero h1 { font-size:1.6rem; }
+            .nav-links { display:none; }
+            .overview-grid { grid-template-columns:1fr; }
+            .week-header { flex-direction:column; gap:4px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">🌿 杏林<span>小筑</span></a>
+        <ul class="nav-links">
+            <li><a href="#overview">总览</a></li>
+            <li><a href="#week1">第1周</a></li>
+            <li><a href="#week2">第2周</a></li>
+            <li><a href="#week3">第3周</a></li>
+            <li><a href="#tools">配套工具</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-badge">🕐 2026年8月5日 — 8月31日 · 共3.5周</div>
+    <h1>研究生入学 · 专业基本功复习计划</h1>
+    <p>趁开学前巩固中医基础、经络腧穴、针灸治疗、推拿手法四大核心，为研一打好底子。</p>
+</div>
+
+<!-- ── Overview ── -->
+<section id="overview">
+    <div class="section-inner">
+        <h2 class="section-title">📊 复习总览</h2>
+        <div class="section-divider"></div>
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="num">6</div>
+                <h3>核心模块</h3>
+                <p>中医基础理论 · 中医诊断学 · 经络腧穴学 · 针灸治疗学 · 推拿手法学 · 中医经典</p>
+            </div>
+            <div class="overview-card">
+                <div class="num">3.5</div>
+                <h3>复习周数</h3>
+                <p>第1周打基础，第2周攻经络腧穴，第3周进临床，最后半周查漏补缺</p>
+            </div>
+            <div class="overview-card">
+                <div class="num">5</div>
+                <h3>配套工具</h3>
+                <p>题库自测 · 穴位定位 · 经络练习 · 病案分析 · 学习计划追踪</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Week 1 ── -->
+<section id="week1" style="background:#fff;">
+    <div class="section-inner">
+        <h2 class="section-title">📅 第1周：基础巩固（8/5 — 8/10）</h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-light);margin-bottom:24px;">核心任务：过一遍中医基础理论和中医诊断学，清除知识盲区。</p>
+
+        <div class="week">
+            <div class="week-header"><h3>周一 · 阴阳五行</h3><span class="date">8月5日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>阴阳的基本概念、属性特征、相互关系（对立/互根/消长/转化）<span class="task-tag tag-theory">基础</span></li>
+                    <li>五行归类（事物属性五行配属表）、生克乘侮关系<span class="task-tag tag-theory">基础</span></li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「阴阳五行」分类，完成全部题目</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周二 · 藏象学说（上）</h3><span class="date">8月6日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>五脏（心、肝、脾、肺、肾）的生理功能与系统联系<span class="task-tag tag-theory">基础</span></li>
+                    <li>重点：肝主疏泄/藏血、脾主运化/统血、肾藏精/主水</li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「藏象学说」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周三 · 藏象学说（下）+ 气血津液</h3><span class="date">8月7日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>六腑（胆、胃、小肠、大肠、膀胱、三焦）<span class="task-tag tag-theory">基础</span></li>
+                    <li>奇恒之腑、脏腑之间的关系</li>
+                    <li>气血津液的生成、运行与功能<span class="task-tag tag-theory">基础</span></li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「气血津液」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周四 · 病因病机</h3><span class="date">8月8日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>六淫、疠气、七情内伤、饮食劳逸等病因<span class="task-tag tag-theory">基础</span></li>
+                    <li>邪正盛衰、阴阳失调、气血津液失常等病机</li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「病因病机」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周五 · 中医诊断学</h3><span class="date">8月9日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>四诊：望（舌诊重点）、闻、问、切（脉诊重点）<span class="task-tag tag-theory">基础</span></li>
+                    <li>辨证：八纲辨证、脏腑辨证、气血津液辨证</li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「四诊辨证」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周六 · 第1周小结</h3><span class="date">8月10日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>回顾本周错题，标记薄弱环节</li>
+                    <li>整理一张「高频考点速记表」</li>
+                    <li>休息半天，调整节奏</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Week 2 ── -->
+<section id="week2">
+    <div class="section-inner">
+        <h2 class="section-title">📅 第2周：经络腧穴（8/11 — 8/17）</h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-light);margin-bottom:24px;">核心任务：经络腧穴是针灸推拿的看家本领，这一周必须拿下。</p>
+
+        <div class="week">
+            <div class="week-header"><h3>周一 · 手三阴经</h3><span class="date">8月11日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>手太阴肺经（11穴）：重点 — 尺泽、孔最、列缺、太渊、少商<span class="task-tag tag-meridian">经络</span></li>
+                    <li>手厥阴心包经（9穴）：重点 — 曲泽、内关、大陵、劳宫、中冲</li>
+                    <li>手少阴心经（9穴）：重点 — 少海、通里、神门、少冲</li>
+                    <li>练习：<a href="meridian-quiz.html">经络自测</a> → 手三阴经穴位定位</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周二 · 手三阳经</h3><span class="date">8月12日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>手阳明大肠经（20穴）：重点 — 合谷、曲池、肩髃、迎香<span class="task-tag tag-meridian">经络</span></li>
+                    <li>手少阳三焦经（23穴）：重点 — 外关、支沟、肩髎、翳风、丝竹空</li>
+                    <li>手太阳小肠经（19穴）：重点 — 后溪、养老、天宗、听宫</li>
+                    <li>练习：<a href="meridian-quiz.html">经络自测</a> → 手三阳经</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周三 · 足三阳经（上）</h3><span class="date">8月13日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>足阳明胃经（45穴）：重点 — 地仓、颊车、天枢、足三里、丰隆、内庭<span class="task-tag tag-meridian">经络</span></li>
+                    <li>练习：画出胃经在头面、胸腹、下肢的体表循行路线</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周四 · 足三阳经（下）</h3><span class="date">8月14日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>足少阳胆经（44穴）：重点 — 风池、肩井、环跳、阳陵泉、悬钟、足临泣<span class="task-tag tag-meridian">经络</span></li>
+                    <li>足太阳膀胱经（67穴）：重点 — 睛明、攒竹、风门、肺俞、心俞、肝俞、脾俞、肾俞、委中、承山、至阴</li>
+                    <li>练习：<a href="meridian-quiz.html">经络自测</a> → 足三阳经</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周五 · 足三阴经 + 任督二脉</h3><span class="date">8月15日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>足太阴脾经（21穴）：重点 — 三阴交、阴陵泉、血海<span class="task-tag tag-meridian">经络</span></li>
+                    <li>足厥阴肝经（14穴）：重点 — 太冲、行间、期门</li>
+                    <li>足少阴肾经（27穴）：重点 — 涌泉、太溪、照海、复溜</li>
+                    <li>任脉（24穴）：重点 — 关元、气海、神阙、中脘、膻中</li>
+                    <li>督脉（28穴）：重点 — 命门、大椎、风府、百会、水沟</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周六 · 特定穴专项</h3><span class="date">8月16日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>五输穴（井荥输经合）、原穴、络穴、郄穴归类表<span class="task-tag tag-meridian">经络</span></li>
+                    <li>背俞穴、募穴、八会穴、下合穴的定位与主治</li>
+                    <li>刷题：<a href="meridian-quiz.html">经络自测</a> → 全部穴位随机模式，目标正确率 > 80%</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周日 · 休息</h3><span class="date">8月17日</span></div>
+            <div class="week-body">
+                <ul class="task-list"><li>休整一天</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Week 3 ── -->
+<section id="week3" style="background:#fff;">
+    <div class="section-inner">
+        <h2 class="section-title">📅 第3周：针灸治疗 + 推拿手法（8/18 — 8/24）</h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-light);margin-bottom:24px;">核心任务：从理论走向临床，掌握常见病的针灸推拿方案。</p>
+
+        <div class="week">
+            <div class="week-header"><h3>周一 · 针灸治疗总论</h3><span class="date">8月18日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>针灸治疗原则、选穴原则（近部/远部/辨证/对症）<span class="task-tag tag-therapy">治疗</span></li>
+                    <li>配穴方法（本经/表里/上下/前后/左右配穴）</li>
+                    <li>特定穴在治疗中的应用</li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「针灸治疗」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周二 · 内科病证针灸方案</h3><span class="date">8月19日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>中风（中经络/中脏腑）<span class="task-tag tag-therapy">治疗</span></li>
+                    <li>头痛、面瘫（重点：复习<a href="../posts/facial-paralysis-acupuncture.html">面瘫针灸文章</a>）</li>
+                    <li>腰痛、不寐、胃痛、便秘</li>
+                    <li>练习：<a href="case-analysis.html">临床病案</a> → 面瘫、腰痛病案</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周三 · 骨伤科 + 皮外科病证</h3><span class="date">8月20日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>颈椎病（重点：复习<a href="../posts/neck-self-care.html">颈椎养护文章</a>）<span class="task-tag tag-therapy">治疗</span></li>
+                    <li>肩周炎（重点：复习<a href="../posts/frozen-shoulder-tuina.html">肩周炎推拿文章</a>）</li>
+                    <li>肘劳（网球肘）、腰痛、坐骨神经痛</li>
+                    <li>练习：<a href="case-analysis.html">临床病案</a> → 颈椎病、肩周炎病案</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周四 · 推拿手法学（上）</h3><span class="date">8月21日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>基础手法回顾：㨰法、揉法、按法、推法、拿法、捏法<span class="task-tag tag-tuina">推拿</span></li>
+                    <li>每种手法的动作要领、操作部位、力度要求</li>
+                    <li>实际操作练习（建议找家人或自己练习）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周五 · 推拿手法学（下）</h3><span class="date">8月22日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>复合手法：按揉法、拿揉法、弹拨法<span class="task-tag tag-tuina">推拿</span></li>
+                    <li>各部位操作常规：颈项部、肩背部、腰骶部、上肢、下肢</li>
+                    <li>复习：<a href="../posts/acupressure-back-pain.html">按穴止痛文章</a> + <a href="../posts/moxibustion-guide.html">艾灸指南</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周六 · 中医经典选读</h3><span class="date">8月23日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li>《黄帝内经》针灸相关重点条文（复习<a href="../posts/huangdi-neijing-routine.html">内经养生文章</a>）<span class="task-tag tag-classics">经典</span></li>
+                    <li>《针灸甲乙经》《针灸大成》必知内容概要</li>
+                    <li>刷题：<a href="tcm-theory-quiz.html">题库</a> → 「经典条文」分类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="week">
+            <div class="week-header"><h3>周日 · 休息</h3><span class="date">8月24日</span></div>
+            <div class="week-body">
+                <ul class="task-list"><li>休整一天</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Week 3.5 ── -->
+<section id="week4">
+    <div class="section-inner">
+        <h2 class="section-title">📅 第4段：查漏补缺（8/25 — 8/31）</h2>
+        <div class="section-divider"></div>
+
+        <div class="week">
+            <div class="week-header"><h3>综合复习 + 入学准备</h3><span class="date">8月25日 — 8月31日</span></div>
+            <div class="week-body">
+                <ul class="task-list">
+                    <li><strong>8/25-26</strong>：错题回顾，薄弱模块重点再刷；<a href="full-plan.html">全盘计划</a>检查进度</li>
+                    <li><strong>8/27-28</strong>：模拟综合测试（随机打乱全部题库，连续做50题）</li>
+                    <li><strong>8/29-30</strong>：整理入学行李、报到材料</li>
+                    <li><strong>8/31</strong>：心态调整，准备出发</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Tools ── -->
+<section id="tools" style="background:#fff;">
+    <div class="section-inner">
+        <h2 class="section-title">🛠️ 配套学习工具</h2>
+        <div class="section-divider"></div>
+        <div class="tools-bar">
+            <a href="tcm-theory-quiz.html" class="tool-link">📝 中医基础理论题库</a>
+            <a href="meridian-quiz.html" class="tool-link">🩻 经络腧穴自测</a>
+            <a href="case-analysis.html" class="tool-link">🏥 临床病案分析</a>
+            <a href="study-plan.html" class="tool-link">📋 学习计划追踪</a>
+        </div>
+        <p style="color:var(--text-light);font-size:.85rem;margin-top:12px;">每天学习后打开对应工具刷题，即时检验当天复习效果。</p>
+    </div>
+</section>
+
+<!-- ── Checklist ── -->
+<section style="padding-top:0;">
+    <div class="section-inner">
+        <h2 class="section-title">✅ 开学前总清单</h2>
+        <div class="section-divider"></div>
+        <ul class="checklist">
+            <li><span class="check"></span> 中医基础理论无知识盲区</li>
+            <li><span class="check"></span> 十四经脉循行路线能默画出来</li>
+            <li><span class="check"></span> 常用 100+ 穴位的定位、归经、主治脱口而出</li>
+            <li><span class="check"></span> 五输穴、原络郄募等特定穴分类熟练</li>
+            <li><span class="check"></span> 10 种常见病的针灸治疗方案心中有数</li>
+            <li><span class="check"></span> 推拿基本手法动作要领掌握</li>
+            <li><span class="check"></span> 临床跟诊笔记模板准备好</li>
+            <li><span class="check"></span> 经典条文能引用 15 条以上</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    <p>🌿 杏林小筑 · 研究生入学复习计划 · 持续更新中</p>
+    <p style="margin-top:4px;"><a href="../index.html" style="color:var(--accent);">返回首页</a></p>
+</footer>
+
+</body>
+</html>
