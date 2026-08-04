@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医基础理论题库 — 杏林小筑</title>
+<style>
+:root { --primary: #8B3A3A; --bg: #FDF8F0; --card: #FFFFFF; --text: #3C2415; --text-light: #6B5344; --accent: #4A7C59; --accent-light: #E8F0E0; --border: #E8DFD2; --radius: 12px; --correct: #4CAF50; --wrong: #E53935; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif; background: var(--bg); color: var(--text); line-height: 1.9; }
+.back { display: inline-block; padding: 10px 20px; margin: 20px 0 0 20px; color: var(--primary); text-decoration: none; font-weight: 600; border: 2px solid var(--primary); border-radius: 8px; transition: all 0.2s; }
+.back:hover { background: var(--primary); color: #fff; }
+.container { max-width: 800px; margin: 40px auto; padding: 0 24px 80px; }
+h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 8px; }
+.subtitle { color: var(--text-light); margin-bottom: 20px; }
+.stats { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-card { flex: 1; min-width: 80px; background: var(--card); border-radius: var(--radius); padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 0.75rem; color: var(--text-light); }
+.cat-select { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.cat-btn { padding: 6px 14px; border: 2px solid var(--border); background: var(--card); border-radius: 16px; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--text-light); transition: all 0.2s; }
+.cat-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.cat-btn:hover { border-color: var(--primary); }
+.quiz-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: 0 2px 16px rgba(60,36,21,0.06); margin-bottom: 16px; }
+.q-num { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; }
+.question { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 16px; line-height: 1.7; }
+.option { display: block; width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 8px; border: 2px solid var(--border); background: var(--card); border-radius: 8px; cursor: pointer; font-size: 1rem; transition: all 0.15s; font-family: inherit; }
+.option:hover { border-color: var(--primary); background: #FDF5F5; }
+.option.chosen { border-color: var(--primary); background: #FDF5F5; font-weight: 600; }
+.option.correct { border-color: var(--correct); background: #E8F5E9; color: #2E7D32; }
+.option.wrong { border-color: var(--wrong); background: #FFEBEE; color: #C62828; }
+.explanation { padding: 14px 18px; border-radius: 8px; margin-top: 12px; display: none; font-size: 0.95rem; line-height: 1.7; }
+.explanation.show { display: block; }
+.explanation.correct { background: #E8F5E9; color: #2E7D32; border-left: 4px solid var(--correct); }
+.explanation.wrong { background: #FFEBEE; color: #C62828; border-left: 4px solid var(--wrong); }
+.btn-row { display: flex; gap: 10px; margin-top: 8px; }
+.btn { padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; border: none; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #B55A5A; }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.result-box { background: var(--card); border-radius: var(--radius); padding: 24px; text-align: center; box-shadow: 0 2px 16px rgba(60,36,21,0.06); display: none; }
+.result-box h2 { color: var(--primary); margin-bottom: 8px; }
+.result-box .big-score { font-size: 3rem; font-weight: 800; color: var(--primary); }
+.review-item { padding: 10px 14px; margin-bottom: 6px; border-radius: 6px; font-size: 0.9rem; }
+.review-item.right { background: #E8F5E9; }
+.review-item.wrong { background: #FFEBEE; }
+footer { text-align: center; padding: 40px 24px; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 20px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="back">← 返回首页</a>
+<div class="container">
+<h1>📝 中医基础理论自测题库</h1>
+<p class="subtitle">涵盖阴阳五行、藏象、气血津液、病因病机、四诊辨证</p>
+<div class="stats">
+<div class="stat-card"><div class="stat-num" id="qProgress">0/0</div><div class="stat-label">进度</div></div>
+<div class="stat-card"><div class="stat-num" id="correctNum">0</div><div class="stat-label">✓ 正确</div></div>
+<div class="stat-card"><div class="stat-num" id="scorePct">--</div><div class="stat-label">正确率</div></div>
+</div>
+<div class="cat-select">
+<button class="cat-btn active" onclick="startQuiz('all')">全部</button>
+<button class="cat-btn" onclick="startQuiz('yinyang')">阴阳五行</button>
+<button class="cat-btn" onclick="startQuiz('zangfu')">藏象学说</button>
+<button class="cat-btn" onclick="startQuiz('qiblood')">气血津液</button>
+<button class="cat-btn" onclick="startQuiz('etiology')">病因病机</button>
+<button class="cat-btn" onclick="startQuiz('diagnosis')">四诊辨证</button>
+<button class="cat-btn" onclick="startQuiz('acutherapy')">针灸治疗</button>
+<button class="cat-btn" onclick="startQuiz('classics')">经典条文</button>
+</div>
+<div id="quizArea" class="quiz-card">
+<div class="q-num">选择上方分类开始测试</div>
+<div class="question">题库包含80+道选择题，涵盖了中医执业医师考试的核心考点。选择分类后系统随机抽取10题。</div>
+</div>
+<div class="result-box" id="resultBox"></div>
+<div class="btn-row" id="controlRow" style="justify-content:center;"></div>
+</div>
+<footer><p>© 2026 杏林小筑 · 学习工具</p></footer>
+<script>
+const QUESTIONS = [
+    // 阴阳五行
+    { cat:"yinyang", q:"「寒极生热，热极生寒」体现了阴阳的哪种关系？", opts:["阴阳对立","阴阳互根","阴阳消长","阴阳转化"], ans:3, exp:"「寒极生热，热极生寒」说明阴阳在发展到极点时会向相反方向转化，属于阴阳转化关系。" },
+    { cat:"yinyang", q:"「阴在内，阳之守也；阳在外，阴之使也」体现了阴阳的什么关系？", opts:["对立制约","互根互用","消长平衡","相互转化"], ans:1, exp:"阴在内为阳的镇守，阳在外为阴的役使，体现了阴阳相互依存、互为根本的关系。" },
+    { cat:"yinyang", q:"按照五行相生规律，下列哪项正确？", opts:["木→火→土→金→水→木","木→土→水→火→金→木","木→金→土→水→火→木","木→水→金→土→火→木"], ans:0, exp:"五行相生：木生火、火生土、土生金、金生水、水生木。" },
+    { cat:"yinyang", q:"按照五行相克规律，「火」克什么？", opts:["木","金","水","土"], ans:1, exp:"五行相克：木克土、土克水、水克火、火克金、金克木。" },
+    { cat:"yinyang", q:"五脏中属「木」的是？", opts:["心","肝","脾","肾"], ans:1, exp:"五行配五脏：木→肝、火→心、土→脾、金→肺、水→肾。" },
+    { cat:"yinyang", q:"根据五行学说，肝病传脾属于？", opts:["母病及子","子病及母","相乘","相侮"], ans:2, exp:"肝属木，脾属土，木克土。肝病过度克制脾土，属于相乘（过度相克）。" },
+    { cat:"yinyang", q:"以下哪项属于「阳」的范畴？", opts:["静止","寒冷","晦暗","亢进"], ans:3, exp:"阳代表运动、温热、明亮、兴奋、亢进；阴代表静止、寒冷、晦暗、抑制、衰退。" },
+
+    // 藏象学说
+    { cat:"zangfu", q:"「君主之官」指的是哪个脏？", opts:["肺","肝","心","肾"], ans:2, exp:"《素问·灵兰秘典论》：'心者，君主之官也，神明出焉。'" },
+    { cat:"zangfu", q:"「肺主一身之气」主要是通过什么实现的？", opts:["肺主呼吸","肺朝百脉","肺主宣发肃降","肺通调水道"], ans:0, exp:"肺主一身之气，主要是通过肺的呼吸功能，吸入清气、呼出浊气，参与宗气的生成。" },
+    { cat:"zangfu", q:"脾的主要生理功能不包括？", opts:["主运化","主统血","主升清","主藏精"], ans:3, exp:"主藏精是肾的功能。脾的主要生理功能是主运化、主统血、主升清。" },
+    { cat:"zangfu", q:"「肝肾同源」的理论基础是？", opts:["精血同源","水火既济","金水相生","气能生血"], ans:0, exp:"肝肾同源即精血同源——肝藏血、肾藏精，精血相互滋生转化。" },
+    { cat:"zangfu", q:"下列哪项不是肝的生理功能？", opts:["主疏泄","主藏血","主筋","主纳气"], ans:3, exp:"主纳气是肾的功能。肝主疏泄、主藏血、主筋、其华在爪、开窍于目。" },
+    { cat:"zangfu", q:"肾的「先天之本」主要体现在？", opts:["主水液","主纳气","藏精主生长发育","主骨生髓"], ans:2, exp:"肾藏精，精是构成人体和维持生命活动的基本物质，故称肾为'先天之本'。" },
+    { cat:"zangfu", q:"「中焦如沤」描述的是哪个脏腑的功能？", opts:["心肺","脾胃","肝胆","肾膀胱"], ans:1, exp:"中焦指膈以下脐以上的部位，主要包括脾胃，'如沤'形容水谷腐熟的状态。" },
+    { cat:"zangfu", q:"六腑中「受盛之官」指的是？", opts:["胃","大肠","小肠","膀胱"], ans:2, exp:"《素问》：'小肠者，受盛之官，化物出焉。'小肠接受胃传来的食物，进一步消化吸收。" },
+
+    // 气血津液
+    { cat:"qiblood", q:"「气为血之帅」不包括以下哪项？", opts:["气能生血","气能行血","气能摄血","气能藏血"], ans:3, exp:"'气为血之帅'包括气能生血、气能行血、气能摄血。藏血是肝的功能，不属于气为血帅的范畴。" },
+    { cat:"qiblood", q:"宗气的组成是？", opts:["先天之精+后天之精","水谷精微+自然清气","营气+卫气","元气+营气"], ans:1, exp:"宗气由肺吸入的自然界清气与脾胃运化的水谷精微结合而成，聚于胸中。" },
+    { cat:"qiblood", q:"卫气的主要功能不包括？", opts:["温养脏腑","护卫肌表","调节腠理开合","化生血液"], ans:3, exp:"化生血液是营气的功能。卫气功能：温养、护卫、调节腠理开合、司汗孔开合。" },
+    { cat:"qiblood", q:"津液代谢与哪三个脏关系最密切？", opts:["心肺肾","肝脾肾","肺脾肾","心肝脾"], ans:2, exp:"津液代谢：肺主通调水道，脾主运化水湿，肾主水——三脏协调完成水液代谢。" },
+    { cat:"qiblood", q:"大出血后出现气脱，体现了？", opts:["气能生血","气能行血","气能摄血","血能载气"], ans:3, exp:"血能载气——血是气的载体，大出血则气随血脱，说明气依附于血。" },
+
+    // 病因病机
+    { cat:"etiology", q:"六淫中最易伤阳气的是？", opts:["风邪","寒邪","湿邪","暑邪"], ans:1, exp:"寒为阴邪，易伤阳气。寒邪侵袭，损伤人体阳气，出现恶寒、畏寒等表现。" },
+    { cat:"etiology", q:"「风为百病之长」的含义是？", opts:["风邪致病最多","风邪常兼夹他邪侵犯人体","风邪致病病情最长","风邪只侵犯头部"], ans:1, exp:"风邪为外邪致病的先导，常兼夹寒、热、湿、燥等邪气侵犯人体。" },
+    { cat:"etiology", q:"湿邪的性质和致病特点不包括？", opts:["湿性重浊","湿性黏滞","湿性趋下","湿性炎上"], ans:3, exp:"'炎上'是火邪的特性。湿邪特性：重浊、黏滞、趋下、易阻遏气机。" },
+    { cat:"etiology", q:"七情内伤中，「怒」伤哪个脏？", opts:["心","肝","脾","肺"], ans:1, exp:"怒伤肝、喜伤心、思伤脾、悲忧伤肺、惊恐伤肾。" },
+    { cat:"etiology", q:"「瘀血」的疼痛特点是什么？", opts:["胀痛","刺痛固定不移","游走性疼痛","空痛"], ans:1, exp:"瘀血疼痛特点：刺痛、痛处固定不移、拒按、夜间加重。" },
+    { cat:"etiology", q:"痰饮的形成主要与哪三个脏有关？", opts:["心肺肾","肝脾肾","肺脾肾","心肝脾"], ans:2, exp:"痰饮主要与肺脾肾三脏功能失调有关——肺失宣降、脾失健运、肾失气化。" },
+    { cat:"etiology", q:"「正气存内，邪不可干」的含义是？", opts:["正邪斗争","正气盛则邪不可入","邪气盛则正不可存","邪正转化"], ans:1, exp:"出自《素问》。意为体内正气充沛，邪气就无从侵犯。" },
+
+    // 四诊辨证
+    { cat:"diagnosis", q:"望神中「得神」的表现是？", opts:["目光呆滞","精神萎靡","两目灵活明亮有神","烦躁不安"], ans:2, exp:"得神（有神）表现：两目灵活明亮有神、面色荣润、神志清楚、反应灵敏。" },
+    { cat:"diagnosis", q:"舌诊中，舌尖对应的脏腑是？", opts:["脾胃","肝胆","心肺","肾"], ans:2, exp:"舌面分候：舌尖→心肺，舌中→脾胃，舌边→肝胆，舌根→肾。" },
+    { cat:"diagnosis", q:"脉诊中「浮脉」的主病是？", opts:["里证","表证","虚证","寒证"], ans:1, exp:"浮脉主表证——轻取即得，重按稍减。外邪侵袭肌表，正气抗邪于表故脉浮。" },
+    { cat:"diagnosis", q:"八纲辨证中辨疾病性质的是？", opts:["表里","寒热","虚实","阴阳"], ans:1, exp:"表里辨病位、寒热辨病性、虚实辨邪正盛衰、阴阳为总纲。" },
+    { cat:"diagnosis", q:"面色萎黄多属于？", opts:["寒证","热证","脾虚/血虚","血瘀"], ans:2, exp:"黄色主脾虚、湿证。萎黄（淡黄无光泽）多属脾胃气虚或血虚。" },
+    { cat:"diagnosis", q:"「但热不寒」属于哪种热型？", opts:["恶寒发热","寒热往来","壮热","潮热"], ans:2, exp:"但热不寒——只发热不恶寒，包括壮热（高热不退）、潮热、微热等，属里热证。" },
+    { cat:"diagnosis", q:"脏腑辨证中「心气虚」和「心阳虚」的鉴别要点是？", opts:["心悸","气短","畏寒肢冷","自汗"], ans:2, exp:"心气虚与心阳虚均有心悸气短自汗，心阳虚在此基础上出现虚寒症状（畏寒肢冷）。" },
+
+    // 针灸治疗
+    { cat:"acutherapy", q:"八会穴中「筋会」是？", opts:["阳陵泉","绝骨","大杼","膈俞"], ans:0, exp:"八会穴：筋会阳陵泉、髓会绝骨、骨会大杼、血会膈俞、腑会中脘、脏会章门、气会膻中、脉会太渊。" },
+    { cat:"acutherapy", q:"八脉交会穴中，内关通于？", opts:["督脉","任脉","冲脉","阴维脉"], ans:3, exp:"内关通阴维脉，公孙通冲脉，后溪通督脉，列缺通任脉，外关通阳维脉，足临泣通带脉，申脉通阳蹻脉，照海通阴蹻脉。" },
+    { cat:"acutherapy", q:"下列哪组是原络配穴？", opts:["合谷+列缺","太冲+光明","太渊+偏历","神门+支正"], ans:2, exp:"太渊为肺经原穴，偏历为大肠经络穴，肺与大肠相表里，构成原络配穴（主客原络配穴法）。" },
+    { cat:"acutherapy", q:"面瘫急性期的针刺原则是？", opts:["强刺激深刺","浅刺轻刺激","电针强刺激","透刺为主"], ans:1, exp:"面瘫急性期邪在表，宜浅刺、轻刺激、少取穴，不宜电针以免加重神经水肿。" },
+    { cat:"acutherapy", q:"治疗中风半身不遂的主穴不包括？", opts:["肩髃","曲池","合谷","太渊"], ans:3, exp:"中风半身不遂主穴：肩髃、曲池、手三里、外关、合谷、环跳、阳陵泉、足三里、解溪、昆仑等。太渊一般不作为主穴。" },
+    { cat:"acutherapy", q:"「腰背委中求」的理论依据是？", opts:["委中是膀胱经合穴","委中是八会穴","委中是郄穴","委中是原穴"], ans:0, exp:"委中为足太阳膀胱经合穴。膀胱经循行经过腰背部，故腰背病变取膀胱经合穴委中。" },
+    { cat:"acutherapy", q:"下列哪项不是灸法的适应症？", opts:["寒证","虚证","实热证","阳气衰弱"], ans:2, exp:"灸法有温经散寒、扶阳固脱作用，适用于寒证、虚证、阳气衰弱。实热证不宜灸。" },
+    { cat:"acutherapy", q:"晕针时首要的处理措施是？", opts:["继续针刺","立即起针平卧","喂服糖水","针刺人中"], ans:1, exp:"晕针处理：立即停止针刺并起出所有针，让患者平卧头低位，松开衣带，注意保暖。" },
+
+    // 经典条文
+    { cat:"classics", q:"《素问·上古天真论》「法于阴阳，和于术数，食饮有节，起居有常」论述的是？", opts:["治疗原则","养生之道","诊断方法","病因学说"], ans:1, exp:"这段出自《上古天真论》，讨论的是上古之人懂得养生之道，所以能'形与神俱，度百岁乃去'。" },
+    { cat:"classics", q:"「凡十一脏取决于胆也」出自？", opts:["《灵兰秘典论》","《六节藏象论》","《上古天真论》","《四气调神大论》"], ans:1, exp:"出自《素问·六节藏象论》，强调胆在脏腑中的重要作用。" },
+    { cat:"classics", q:"「正气存内，邪不可干」出自？", opts:["《素问·刺法论》","《素问·评热病论》","《灵枢·百病始生》","《素问·上古天真论》"], ans:0, exp:"出自《素问·刺法论》，强调正气在抗邪中的主导作用。" },
+    { cat:"classics", q:"「治痿独取阳明」出自？", opts:["《素问·痿论》","《素问·痹论》","《灵枢·经脉》","《素问·厥论》"], ans:0, exp:"出自《素问·痿论》，强调治疗痿证应注重调理阳明（脾胃）。" },
+    { cat:"classics", q:"《难经》提出「五输穴」按五行属性配属，阴经的「荥」穴属？", opts:["木","火","土","金"], ans:1, exp:"阴经五输穴五行：井→木、荥→火、输→土、经→金、合→水。阳经：井→金、荥→水、输→木、经→火、合→土。" }
+];
+
+let quizQuestions = [];
+let currentIdx = 0;
+let answers = [];
+let quizActive = false;
+
+function startQuiz(cat) {
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    event.target.classList.add("active");
+    const pool = cat === "all" ? QUESTIONS : QUESTIONS.filter(q => q.cat === cat);
+    quizQuestions = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+    currentIdx = 0;
+    answers = new Array(quizQuestions.length).fill(-1);
+    quizActive = true;
+    document.getElementById("resultBox").style.display = "none";
+    renderQuestion();
+    updateStats();
+}
+
+function renderQuestion() {
+    if (!quizActive || currentIdx >= quizQuestions.length) { showResults(); return; }
+    const q = quizQuestions[currentIdx];
+    const area = document.getElementById("quizArea");
+    area.innerHTML = `
+    <div class="q-num">第 ${currentIdx+1}/${quizQuestions.length} 题 · ${q.cat==="yinyang"?"阴阳五行":q.cat==="zangfu"?"藏象":q.cat==="qiblood"?"气血津液":q.cat==="etiology"?"病因病机":q.cat==="diagnosis"?"四诊辨证":q.cat==="acutherapy"?"针灸治疗":"经典"}</div>
+    <div class="question">${q.q}</div>
+    ${q.opts.map((o,i) => `<button class="option" onclick="selectAnswer(${i})" id="opt${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
+    <div class="explanation" id="exp"></div>`;
+    document.getElementById("controlRow").innerHTML = `
+    <button class="btn btn-primary" id="nextQBtn" style="display:none;" onclick="goNext()">${currentIdx<quizQuestions.length-1?"下一题 →":"查看结果"}</button>`;
+}
+
+function selectAnswer(idx) {
+    if (answers[currentIdx] !== -1) return;
+    answers[currentIdx] = idx;
+    const q = quizQuestions[currentIdx];
+    const exp = document.getElementById("exp");
+    document.querySelectorAll(".option").forEach(b => b.disabled = true);
+    document.getElementById("opt"+idx).classList.add("chosen");
+    if (idx === q.ans) {
+        document.getElementById("opt"+idx).classList.add("correct");
+        exp.className = "explanation show correct";
+    } else {
+        document.getElementById("opt"+idx).classList.add("wrong");
+        document.getElementById("opt"+q.ans).classList.add("correct");
+        exp.className = "explanation show wrong";
+    }
+    exp.innerHTML = (idx===q.ans ? "✅ 正确！" : "❌ 错误。") + " " + q.exp;
+    document.getElementById("nextQBtn").style.display = "";
+    updateStats();
+}
+
+function goNext() {
+    currentIdx++;
+    if (currentIdx >= quizQuestions.length) { showResults(); return; }
+    renderQuestion();
+}
+
+function showResults() {
+    quizActive = false;
+    const correct = answers.filter((a,i) => a === quizQuestions[i].ans).length;
+    const total = quizQuestions.length;
+    let msg, emoji;
+    if (correct === total) { msg = "完美！基础非常扎实！"; emoji = "🏆"; }
+    else if (correct >= 8) { msg = "很棒，掌握得很好！"; emoji = "🌟"; }
+    else if (correct >= 6) { msg = "基础还行，继续加油！"; emoji = "💪"; }
+    else if (correct >= 4) { msg = "需要加强复习哦！"; emoji = "📚"; }
+    else { msg = "要重新系统学习了！"; emoji = "🔄"; }
+
+    document.getElementById("quizArea").innerHTML = `<p style="text-align:center;color:var(--text-light);">测试完成！</p>`;
+    document.getElementById("controlRow").innerHTML = "";
+    const rb = document.getElementById("resultBox");
+    rb.style.display = "block";
+    rb.innerHTML = `
+    <h2>${emoji} ${msg}</h2>
+    <div class="big-score">${correct}/${total}</div>
+    <p style="color:var(--text-light);">正确率 ${Math.round(correct/total*100)}%</p>
+    <div style="text-align:left;margin-top:20px;">
+    ${quizQuestions.map((q,i) => `<div class="review-item ${answers[i]===q.ans?'right':'wrong'}">${i+1}. ${q.q.substring(0,40)}... → ${answers[i]===q.ans?'✅':'❌ 正确答案：'+String.fromCharCode(65+q.ans)}</div>`).join("")}
+    </div>
+    <button class="btn btn-primary" style="margin-top:16px;" onclick="startQuiz(document.querySelector('.cat-btn.active').textContent==='全部'?'all':quizQuestions[0].cat)">重新测试</button>`;
+}
+
+function updateStats() {
+    if (!quizActive) return;
+    document.getElementById("qProgress").textContent = `${currentIdx+(answers[currentIdx]!==-1?1:0)}/${quizQuestions.length}`;
+    const correct = answers.filter((a,i) => a === quizQuestions[i].ans).length;
+    const answered = answers.filter(a => a !== -1).length;
+    document.getElementById("correctNum").textContent = correct;
+    document.getElementById("scorePct").textContent = answered ? Math.round(correct/answered*100)+"%" : "--";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经络腧穴自测 — 杏林小筑</title>
+    <style>
+        :root { --primary: #8B3A3A; --bg: #FDF8F0; --card: #FFFFFF; --text: #3C2415; --text-light: #6B5344; --accent: #4A7C59; --accent-light: #E8F0E0; --border: #E8DFD2; --radius: 12px; --correct: #4CAF50; --wrong: #E53935; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif; background: var(--bg); color: var(--text); line-height: 1.9; }
+        .back { display: inline-block; padding: 10px 20px; margin: 20px 0 0 20px; color: var(--primary); text-decoration: none; font-weight: 600; border: 2px solid var(--primary); border-radius: 8px; transition: all 0.2s; }
+        .back:hover { background: var(--primary); color: #fff; }
+        .container { max-width: 760px; margin: 40px auto; padding: 0 24px 80px; }
+        h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 8px; }
+        .subtitle { color: var(--text-light); margin-bottom: 24px; }
+        .stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .stat-card { flex: 1; min-width: 100px; background: var(--card); border-radius: var(--radius); padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 0.8rem; color: var(--text-light); }
+        .mode-select { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .mode-btn { padding: 8px 18px; border: 2px solid var(--border); background: var(--card); border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text-light); transition: all 0.2s; }
+        .mode-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+        .mode-btn:hover { border-color: var(--primary); }
+        .quiz-card { background: var(--card); border-radius: var(--radius); padding: 32px; box-shadow: 0 2px 16px rgba(60,36,21,0.06); margin-bottom: 20px; }
+        .question { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .hint { font-size: 0.85rem; color: var(--text-light); margin-bottom: 20px; font-style: italic; }
+        .answer-input { width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-family: inherit; outline: none; transition: border-color 0.2s; }
+        .answer-input:focus { border-color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { text-align: left; padding: 14px 18px; border: 2px solid var(--border); background: var(--card); border-radius: 8px; cursor: pointer; font-size: 1rem; transition: all 0.2s; }
+        .option-btn:hover { border-color: var(--primary); background: #FDF5F5; }
+        .option-btn.chosen { border-color: var(--primary); background: #FDF5F5; font-weight: 600; }
+        .option-btn.correct { border-color: var(--correct); background: #E8F5E9; color: #2E7D32; }
+        .option-btn.wrong { border-color: var(--wrong); background: #FFEBEE; color: #C62828; }
+        .feedback { padding: 16px; border-radius: 8px; margin-top: 16px; display: none; font-weight: 600; }
+        .feedback.show { display: block; }
+        .feedback.correct { background: #E8F5E9; color: #2E7D32; }
+        .feedback.wrong { background: #FFEBEE; color: #C62828; }
+        .action-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+        .btn { padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; border: none; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #B55A5A; }
+        .btn-secondary { background: var(--accent); color: #fff; }
+        .btn-secondary:hover { opacity: 0.85; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: #fff; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        footer { text-align: center; padding: 40px 24px; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← 返回首页</a>
+    <div class="container">
+        <h1>🩻 经络腧穴自测</h1>
+        <p class="subtitle">随机出题，检测你的经穴掌握程度</p>
+        <div class="stats">
+            <div class="stat-card"><div class="stat-num" id="correctCount">0</div><div class="stat-label">✓ 正确</div></div>
+            <div class="stat-card"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">✗ 错误</div></div>
+            <div class="stat-card"><div class="stat-num" id="accuracy">--</div><div class="stat-label">正确率</div></div>
+            <div class="stat-card"><div class="stat-num" id="streak">0</div><div class="stat-label">🔥 连对</div></div>
+        </div>
+        <div class="mode-select">
+            <button class="mode-btn active" onclick="setMode('all')">全部穴位</button>
+            <button class="mode-btn" onclick="setMode('lung')">手太阴肺经</button>
+            <button class="mode-btn" onclick="setMode('heart')">手少阴心经</button>
+            <button class="mode-btn" onclick="setMode('pericardium')">手厥阴心包经</button>
+            <button class="mode-btn" onclick="setMode('li')">手阳明大肠经</button>
+            <button class="mode-btn" onclick="setMode('si')">手太阳小肠经</button>
+            <button class="mode-btn" onclick="setMode('sj')">手少阳三焦经</button>
+            <button class="mode-btn" onclick="setMode('st')">足阳明胃经</button>
+            <button class="mode-btn" onclick="setMode('sp')">足太阴脾经</button>
+            <button class="mode-btn" onclick="setMode('bl')">足太阳膀胱经</button>
+            <button class="mode-btn" onclick="setMode('kid')">足少阴肾经</button>
+            <button class="mode-btn" onclick="setMode('gb')">足少阳胆经</button>
+            <button class="mode-btn" onclick="setMode('lr')">足厥阴肝经</button>
+            <button class="mode-btn" onclick="setMode('du')">督脉</button>
+            <button class="mode-btn" onclick="setMode('ren')">任脉</button>
+            <button class="mode-btn" onclick="setMode('commonly')">常用100穴</button>
+        </div>
+        <div class="quiz-card">
+            <div class="question" id="question">点击下方按钮开始测试</div>
+            <div class="hint" id="hint"></div>
+            <div id="answerArea"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="action-row">
+                <button class="btn btn-primary" id="submitBtn" onclick="checkAnswer()" disabled>确认答案</button>
+                <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一题 →</button>
+                <button class="btn btn-outline" id="skipBtn" onclick="nextQuestion()" style="display:none;">跳过</button>
+            </div>
+        </div>
+    </div>
+    <footer><p>© 2026 杏林小筑 · 学习工具</p></footer>
+<script>
+const POINTS = [
+    { name:"中府", meridian:"手太阴肺经", loc:"胸前壁外上方，第一肋间隙，前正中线旁开6寸", cat:"肺", common:1 },
+    { name:"尺泽", meridian:"手太阴肺经", loc:"肘横纹中，肱二头肌腱桡侧凹陷处", cat:"肺", common:1 },
+    { name:"孔最", meridian:"手太阴肺经", loc:"前臂掌面桡侧，尺泽与太渊连线上，腕横纹上7寸", cat:"肺", common:1 },
+    { name:"列缺", meridian:"手太阴肺经", loc:"前臂桡侧缘，桡骨茎突上方，腕横纹上1.5寸", cat:"肺", common:1 },
+    { name:"太渊", meridian:"手太阴肺经", loc:"腕掌侧横纹桡侧，桡动脉搏动处", cat:"肺", common:1 },
+    { name:"鱼际", meridian:"手太阴肺经", loc:"第一掌骨中点桡侧，赤白肉际处", cat:"肺", common:1 },
+    { name:"少商", meridian:"手太阴肺经", loc:"拇指桡侧指甲角旁约0.1寸", cat:"肺", common:1 },
+    { name:"商阳", meridian:"手阳明大肠经", loc:"食指桡侧指甲角旁约0.1寸", cat:"大肠", common:1 },
+    { name:"合谷", meridian:"手阳明大肠经", loc:"手背第一二掌骨间，第二掌骨桡侧中点处", cat:"大肠", common:1 },
+    { name:"阳溪", meridian:"手阳明大肠经", loc:"腕背横纹桡侧，拇短伸肌腱与拇长伸肌腱之间凹陷处", cat:"大肠", common:1 },
+    { name:"手三里", meridian:"手阳明大肠经", loc:"前臂背面桡侧，阳溪与曲池连线上，肘横纹下2寸", cat:"大肠", common:1 },
+    { name:"曲池", meridian:"手阳明大肠经", loc:"屈肘成直角，肘横纹外侧端与肱骨外上髁连线中点", cat:"大肠", common:1 },
+    { name:"肩髃", meridian:"手阳明大肠经", loc:"肩部三角肌上，臂外展时肩峰前下方凹陷处", cat:"大肠", common:1 },
+    { name:"迎香", meridian:"手阳明大肠经", loc:"鼻翼外缘中点旁，鼻唇沟中", cat:"大肠", common:1 },
+    { name:"承泣", meridian:"足阳明胃经", loc:"面部瞳孔直下，眼球与眶下缘之间", cat:"胃", common:0 },
+    { name:"四白", meridian:"足阳明胃经", loc:"面部瞳孔直下，眶下孔凹陷处", cat:"胃", common:1 },
+    { name:"地仓", meridian:"足阳明胃经", loc:"面部口角外侧约0.4寸，瞳孔直下", cat:"胃", common:1 },
+    { name:"颊车", meridian:"足阳明胃经", loc:"面颊部下颌角前上方约一横指，咀嚼时咬肌隆起处", cat:"胃", common:1 },
+    { name:"下关", meridian:"足阳明胃经", loc:"面部耳前方，颧弓与下颌切迹形成的凹陷中", cat:"胃", common:1 },
+    { name:"头维", meridian:"足阳明胃经", loc:"头侧部额角发际上0.5寸，头正中线旁开4.5寸", cat:"胃", common:1 },
+    { name:"梁门", meridian:"足阳明胃经", loc:"上腹部脐中上4寸，前正中线旁开2寸", cat:"胃", common:0 },
+    { name:"天枢", meridian:"足阳明胃经", loc:"腹中部脐中旁开2寸", cat:"胃", common:1 },
+    { name:"归来", meridian:"足阳明胃经", loc:"下腹部脐中下4寸，前正中线旁开2寸", cat:"胃", common:0 },
+    { name:"梁丘", meridian:"足阳明胃经", loc:"大腿前面，髂前上棘与髌底外侧端连线上，髌底上2寸", cat:"胃", common:1 },
+    { name:"犊鼻", meridian:"足阳明胃经", loc:"膝部髌骨与髌韧带外侧凹陷中", cat:"胃", common:1 },
+    { name:"足三里", meridian:"足阳明胃经", loc:"小腿前外侧，犊鼻下3寸，胫骨前缘旁开一横指", cat:"胃", common:1 },
+    { name:"上巨虚", meridian:"足阳明胃经", loc:"小腿前外侧，犊鼻下6寸，胫骨前缘旁开一横指", cat:"胃", common:1 },
+    { name:"下巨虚", meridian:"足阳明胃经", loc:"小腿前外侧，犊鼻下9寸，胫骨前缘旁开一横指", cat:"胃", common:0 },
+    { name:"丰隆", meridian:"足阳明胃经", loc:"小腿前外侧，外踝尖上8寸，胫骨前缘旁开二横指", cat:"胃", common:1 },
+    { name:"解溪", meridian:"足阳明胃经", loc:"足背踝关节横纹中央，拇长伸肌腱与趾长伸肌腱之间", cat:"胃", common:0 },
+    { name:"内庭", meridian:"足阳明胃经", loc:"足背第二三趾间，趾蹼缘后方赤白肉际处", cat:"胃", common:1 },
+    { name:"厉兑", meridian:"足阳明胃经", loc:"足第二趾外侧趾甲角旁约0.1寸", cat:"胃", common:0 },
+    { name:"隐白", meridian:"足太阴脾经", loc:"足大趾内侧趾甲角旁约0.1寸", cat:"脾", common:0 },
+    { name:"太白", meridian:"足太阴脾经", loc:"足内侧缘，第一跖趾关节后下方赤白肉际凹陷处", cat:"脾", common:1 },
+    { name:"公孙", meridian:"足太阴脾经", loc:"足内侧缘，第一跖骨基底部前下方赤白肉际处", cat:"脾", common:1 },
+    { name:"三阴交", meridian:"足太阴脾经", loc:"小腿内侧，内踝尖上3寸，胫骨内侧缘后方", cat:"脾", common:1 },
+    { name:"地机", meridian:"足太阴脾经", loc:"小腿内侧，内踝尖与阴陵泉连线上，阴陵泉下3寸", cat:"脾", common:0 },
+    { name:"阴陵泉", meridian:"足太阴脾经", loc:"小腿内侧，胫骨内侧髁后下方凹陷处", cat:"脾", common:1 },
+    { name:"血海", meridian:"足太阴脾经", loc:"大腿内侧，髌底内侧端上2寸，股内侧肌隆起处", cat:"脾", common:1 },
+    { name:"大横", meridian:"足太阴脾经", loc:"腹中部脐中旁开4寸", cat:"脾", common:0 },
+    { name:"大包", meridian:"足太阴脾经", loc:"侧胸部腋中线上，第六肋间隙中", cat:"脾", common:0 },
+    { name:"极泉", meridian:"手少阴心经", loc:"腋窝顶点，腋动脉搏动处", cat:"心", common:0 },
+    { name:"少海", meridian:"手少阴心经", loc:"屈肘，肘横纹内侧端与肱骨内上髁连线中点", cat:"心", common:1 },
+    { name:"通里", meridian:"手少阴心经", loc:"前臂掌侧，尺侧腕屈肌腱桡侧缘，腕横纹上1寸", cat:"心", common:1 },
+    { name:"阴郄", meridian:"手少阴心经", loc:"前臂掌侧，尺侧腕屈肌腱桡侧缘，腕横纹上0.5寸", cat:"心", common:0 },
+    { name:"神门", meridian:"手少阴心经", loc:"腕部腕掌侧横纹尺侧端，尺侧腕屈肌腱桡侧凹陷处", cat:"心", common:1 },
+    { name:"少府", meridian:"手少阴心经", loc:"手掌面第四五掌骨间，握拳时小指尖所指处", cat:"心", common:0 },
+    { name:"少冲", meridian:"手少阴心经", loc:"小指桡侧指甲角旁约0.1寸", cat:"心", common:0 },
+    { name:"少泽", meridian:"手太阳小肠经", loc:"小指尺侧指甲角旁约0.1寸", cat:"小肠", common:0 },
+    { name:"后溪", meridian:"手太阳小肠经", loc:"手掌尺侧，第五掌指关节后尺侧横纹头赤白肉际处", cat:"小肠", common:1 },
+    { name:"养老", meridian:"手太阳小肠经", loc:"前臂背面尺侧，尺骨小头近端桡侧凹陷中", cat:"小肠", common:1 },
+    { name:"小海", meridian:"手太阳小肠经", loc:"肘内侧尺骨鹰嘴与肱骨内上髁之间凹陷处", cat:"小肠", common:0 },
+    { name:"肩贞", meridian:"手太阳小肠经", loc:"肩关节后下方，臂内收时腋后纹头上1寸", cat:"小肠", common:0 },
+    { name:"天宗", meridian:"手太阳小肠经", loc:"肩胛部冈下窝中央凹陷处，与第四胸椎相平", cat:"小肠", common:1 },
+    { name:"颧髎", meridian:"手太阳小肠经", loc:"面部目外眦直下，颧骨下缘凹陷处", cat:"小肠", common:1 },
+    { name:"听宫", meridian:"手太阳小肠经", loc:"面部耳屏前，下颌骨髁状突后方，张口时呈凹陷处", cat:"小肠", common:1 },
+    { name:"睛明", meridian:"足太阳膀胱经", loc:"面部目内眦角稍上方凹陷处", cat:"膀胱", common:1 },
+    { name:"攒竹", meridian:"足太阳膀胱经", loc:"面部眉头凹陷中，眶上切迹处", cat:"膀胱", common:1 },
+    { name:"天柱", meridian:"足太阳膀胱经", loc:"项部后发际正中旁开1.3寸，斜方肌外缘凹陷中", cat:"膀胱", common:0 },
+    { name:"风门", meridian:"足太阳膀胱经", loc:"背部第二胸椎棘突下旁开1.5寸", cat:"膀胱", common:0 },
+    { name:"肺俞", meridian:"足太阳膀胱经", loc:"背部第三胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"心俞", meridian:"足太阳膀胱经", loc:"背部第五胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"膈俞", meridian:"足太阳膀胱经", loc:"背部第七胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"肝俞", meridian:"足太阳膀胱经", loc:"背部第九胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"胆俞", meridian:"足太阳膀胱经", loc:"背部第十胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"脾俞", meridian:"足太阳膀胱经", loc:"背部第十一胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"胃俞", meridian:"足太阳膀胱经", loc:"背部第十二胸椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"肾俞", meridian:"足太阳膀胱经", loc:"腰部第二腰椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"大肠俞", meridian:"足太阳膀胱经", loc:"腰部第四腰椎棘突下旁开1.5寸", cat:"膀胱", common:1 },
+    { name:"小肠俞", meridian:"足太阳膀胱经", loc:"骶部第一骶椎棘突下旁开1.5寸", cat:"膀胱", common:0 },
+    { name:"膀胱俞", meridian:"足太阳膀胱经", loc:"骶部第二骶椎棘突下旁开1.5寸", cat:"膀胱", common:0 },
+    { name:"次髎", meridian:"足太阳膀胱经", loc:"骶部第二骶后孔中", cat:"膀胱", common:0 },
+    { name:"承扶", meridian:"足太阳膀胱经", loc:"大腿后面臀横纹中点", cat:"膀胱", common:0 },
+    { name:"殷门", meridian:"足太阳膀胱经", loc:"大腿后面承扶与委中连线上，承扶下6寸", cat:"膀胱", common:0 },
+    { name:"委中", meridian:"足太阳膀胱经", loc:"腘横纹中点，股二头肌腱与半腱肌腱中间", cat:"膀胱", common:1 },
+    { name:"承山", meridian:"足太阳膀胱经", loc:"小腿后面正中，委中与昆仑之间，腓肠肌肌腹下凹陷处", cat:"膀胱", common:1 },
+    { name:"昆仑", meridian:"足太阳膀胱经", loc:"足部外踝后方，外踝尖与跟腱之间凹陷处", cat:"膀胱", common:1 },
+    { name:"申脉", meridian:"足太阳膀胱经", loc:"足外侧部外踝直下方凹陷中", cat:"膀胱", common:0 },
+    { name:"至阴", meridian:"足太阳膀胱经", loc:"足小趾外侧趾甲角旁约0.1寸", cat:"膀胱", common:1 },
+    { name:"涌泉", meridian:"足少阴肾经", loc:"足底部，屈足卷趾时足心最凹陷处", cat:"肾", common:1 },
+    { name:"然谷", meridian:"足少阴肾经", loc:"足内侧缘，足舟骨粗隆下方赤白肉际处", cat:"肾", common:0 },
+    { name:"太溪", meridian:"足少阴肾经", loc:"足内侧内踝后方，内踝尖与跟腱之间凹陷处", cat:"肾", common:1 },
+    { name:"大钟", meridian:"足少阴肾经", loc:"足内侧内踝后下方，跟腱附着部内侧前方凹陷处", cat:"肾", common:0 },
+    { name:"照海", meridian:"足少阴肾经", loc:"足内侧内踝尖下方凹陷处", cat:"肾", common:1 },
+    { name:"复溜", meridian:"足少阴肾经", loc:"小腿内侧太溪直上2寸，跟腱前方", cat:"肾", common:1 },
+    { name:"阴谷", meridian:"足少阴肾经", loc:"腘窝内侧屈膝时半腱肌腱与半膜肌腱之间", cat:"肾", common:0 },
+    { name:"天池", meridian:"手厥阴心包经", loc:"胸部第四肋间隙，前正中线旁开5寸", cat:"心包", common:0 },
+    { name:"曲泽", meridian:"手厥阴心包经", loc:"肘横纹中，肱二头肌腱尺侧缘", cat:"心包", common:1 },
+    { name:"间使", meridian:"手厥阴心包经", loc:"前臂掌侧腕横纹上3寸，掌长肌腱与桡侧腕屈肌腱之间", cat:"心包", common:1 },
+    { name:"内关", meridian:"手厥阴心包经", loc:"前臂掌侧腕横纹上2寸，掌长肌腱与桡侧腕屈肌腱之间", cat:"心包", common:1 },
+    { name:"大陵", meridian:"手厥阴心包经", loc:"腕掌横纹中点，掌长肌腱与桡侧腕屈肌腱之间", cat:"心包", common:1 },
+    { name:"劳宫", meridian:"手厥阴心包经", loc:"手掌心，第二三掌骨之间偏第三掌骨，握拳时中指尖处", cat:"心包", common:1 },
+    { name:"中冲", meridian:"手厥阴心包经", loc:"手中指末节尖端中央", cat:"心包", common:0 },
+    { name:"关冲", meridian:"手少阳三焦经", loc:"手无名指尺侧指甲角旁约0.1寸", cat:"三焦", common:0 },
+    { name:"中渚", meridian:"手少阳三焦经", loc:"手背第四五掌骨小头后缘之间凹陷中", cat:"三焦", common:1 },
+    { name:"阳池", meridian:"手少阳三焦经", loc:"腕背横纹中，指总伸肌腱尺侧缘凹陷处", cat:"三焦", common:0 },
+    { name:"外关", meridian:"手少阳三焦经", loc:"前臂背侧腕背横纹上2寸，尺骨与桡骨之间", cat:"三焦", common:1 },
+    { name:"支沟", meridian:"手少阳三焦经", loc:"前臂背侧腕背横纹上3寸，尺骨与桡骨之间", cat:"三焦", common:1 },
+    { name:"肩髎", meridian:"手少阳三焦经", loc:"肩部肩髃后方，臂外展时肩峰后下方凹陷处", cat:"三焦", common:0 },
+    { name:"翳风", meridian:"手少阳三焦经", loc:"耳垂后方，乳突与下颌角之间凹陷处", cat:"三焦", common:1 },
+    { name:"耳门", meridian:"手少阳三焦经", loc:"面部耳屏上切迹前方，张口时呈凹陷处", cat:"三焦", common:0 },
+    { name:"丝竹空", meridian:"手少阳三焦经", loc:"面部眉梢凹陷处", cat:"三焦", common:0 },
+    { name:"瞳子髎", meridian:"足少阳胆经", loc:"面部目外眦旁，眶外侧缘凹陷处", cat:"胆", common:0 },
+    { name:"听会", meridian:"足少阳胆经", loc:"面部耳屏间切迹前方，张口时呈凹陷处", cat:"胆", common:0 },
+    { name:"阳白", meridian:"足少阳胆经", loc:"前额部瞳孔直上，眉上1寸", cat:"胆", common:1 },
+    { name:"头临泣", meridian:"足少阳胆经", loc:"头部瞳孔直上入前发际0.5寸", cat:"胆", common:0 },
+    { name:"风池", meridian:"足少阳胆经", loc:"项部枕骨下，胸锁乳突肌与斜方肌上端之间凹陷处", cat:"胆", common:1 },
+    { name:"肩井", meridian:"足少阳胆经", loc:"肩上大椎与肩峰端连线的中点", cat:"胆", common:1 },
+    { name:"日月", meridian:"足少阳胆经", loc:"上腹部乳头直下第七肋间隙，前正中线旁开4寸", cat:"胆", common:0 },
+    { name:"京门", meridian:"足少阳胆经", loc:"侧腰部第十二肋骨游离端下方", cat:"胆", common:0 },
+    { name:"带脉", meridian:"足少阳胆经", loc:"侧腹部第十一肋骨游离端直下平脐处", cat:"胆", common:0 },
+    { name:"环跳", meridian:"足少阳胆经", loc:"股外侧部侧卧屈股，股骨大转子最高点与骶管裂孔连线外1/3处", cat:"胆", common:1 },
+    { name:"风市", meridian:"足少阳胆经", loc:"大腿外侧中线上，腘横纹上7寸", cat:"胆", common:1 },
+    { name:"阳陵泉", meridian:"足少阳胆经", loc:"小腿外侧腓骨小头前下方凹陷处", cat:"胆", common:1 },
+    { name:"光明", meridian:"足少阳胆经", loc:"小腿外侧外踝尖上5寸，腓骨前缘", cat:"胆", common:0 },
+    { name:"悬钟(绝骨)", meridian:"足少阳胆经", loc:"小腿外侧外踝尖上3寸，腓骨前缘", cat:"胆", common:1 },
+    { name:"丘墟", meridian:"足少阳胆经", loc:"足外踝前下方，趾长伸肌腱外侧凹陷处", cat:"胆", common:0 },
+    { name:"足临泣", meridian:"足少阳胆经", loc:"足背外侧第四五跖骨结合部前方凹陷处", cat:"胆", common:0 },
+    { name:"足窍阴", meridian:"足少阳胆经", loc:"足第四趾外侧趾甲角旁约0.1寸", cat:"胆", common:0 },
+    { name:"大敦", meridian:"足厥阴肝经", loc:"足大趾外侧趾甲角旁约0.1寸", cat:"肝", common:0 },
+    { name:"行间", meridian:"足厥阴肝经", loc:"足背侧第一二趾间，趾蹼缘后方赤白肉际处", cat:"肝", common:1 },
+    { name:"太冲", meridian:"足厥阴肝经", loc:"足背侧第一跖骨间隙后方凹陷处", cat:"肝", common:1 },
+    { name:"蠡沟", meridian:"足厥阴肝经", loc:"小腿内侧内踝尖上5寸，胫骨内侧面的中央", cat:"肝", common:0 },
+    { name:"曲泉", meridian:"足厥阴肝经", loc:"膝内侧屈膝时膝关节内侧面横纹内侧端", cat:"肝", common:0 },
+    { name:"章门", meridian:"足厥阴肝经", loc:"侧腹部第十一肋游离端下方", cat:"肝", common:1 },
+    { name:"期门", meridian:"足厥阴肝经", loc:"胸部乳头直下第六肋间隙，前正中线旁开4寸", cat:"肝", common:1 },
+    { name:"关元", meridian:"任脉", loc:"下腹部前正中线上，脐中下3寸", cat:"任脉", common:1 },
+    { name:"气海", meridian:"任脉", loc:"下腹部前正中线上，脐中下1.5寸", cat:"任脉", common:1 },
+    { name:"神阙", meridian:"任脉", loc:"腹中部脐中央", cat:"任脉", common:1 },
+    { name:"中脘", meridian:"任脉", loc:"上腹部前正中线上，脐中上4寸", cat:"任脉", common:1 },
+    { name:"膻中", meridian:"任脉", loc:"胸部前正中线上，平第四肋间隙，两乳头连线中点", cat:"任脉", common:1 },
+    { name:"天突", meridian:"任脉", loc:"颈部前正中线上，胸骨上窝中央", cat:"任脉", common:1 },
+    { name:"廉泉", meridian:"任脉", loc:"颈部前正中线上，喉结上方舌骨上缘凹陷处", cat:"任脉", common:0 },
+    { name:"承浆", meridian:"任脉", loc:"面部颏唇沟正中凹陷处", cat:"任脉", common:0 },
+    { name:"长强", meridian:"督脉", loc:"尾骨端下尾骨端与肛门连线中点", cat:"督脉", common:0 },
+    { name:"腰阳关", meridian:"督脉", loc:"腰部后正中线上，第四腰椎棘突下凹陷中", cat:"督脉", common:0 },
+    { name:"命门", meridian:"督脉", loc:"腰部后正中线上，第二腰椎棘突下凹陷中", cat:"督脉", common:1 },
+    { name:"至阳", meridian:"督脉", loc:"背部后正中线上，第七胸椎棘突下凹陷中", cat:"督脉", common:0 },
+    { name:"大椎", meridian:"督脉", loc:"后正中线上，第七颈椎棘突下凹陷中", cat:"督脉", common:1 },
+    { name:"哑门", meridian:"督脉", loc:"项部后发际正中直上0.5寸，第一颈椎下", cat:"督脉", common:0 },
+    { name:"风府", meridian:"督脉", loc:"项部后发际正中直上1寸，枕外隆凸直下两侧斜方肌之间", cat:"督脉", common:1 },
+    { name:"百会", meridian:"督脉", loc:"头部前发际正中直上5寸，两耳尖连线中点", cat:"督脉", common:1 },
+    { name:"上星", meridian:"督脉", loc:"头部前发际正中直上1寸", cat:"督脉", common:0 },
+    { name:"神庭", meridian:"督脉", loc:"头部前发际正中直上0.5寸", cat:"督脉", common:0 },
+    { name:"水沟(人中)", meridian:"督脉", loc:"面部人中沟上1/3与中1/3交点处", cat:"督脉", common:1 },
+    { name:"印堂", meridian:"经外奇穴", loc:"额部两眉头连线中点", cat:"奇穴", common:1 },
+    { name:"太阳", meridian:"经外奇穴", loc:"颞部眉梢与目外眦之间向后约一横指凹陷处", cat:"奇穴", common:1 },
+    { name:"四神聪", meridian:"经外奇穴", loc:"头顶部百会前后左右各旁开1寸，共4穴", cat:"奇穴", common:0 },
+    { name:"定喘", meridian:"经外奇穴", loc:"背部第七颈椎棘突下旁开0.5寸", cat:"奇穴", common:0 },
+    { name:"腰痛点", meridian:"经外奇穴", loc:"手背第二三掌骨及第四五掌骨之间，腕横纹与掌指关节中点处", cat:"奇穴", common:0 },
+    { name:"十宣", meridian:"经外奇穴", loc:"手十指尖端距指甲游离缘0.1寸，共10穴", cat:"奇穴", common:0 }
+];
+
+let currentMode = "all";
+let currentQuestion = null;
+let answered = false;
+let correctCount = 0, wrongCount = 0, streak = 0;
+
+function getFiltered() {
+    if (currentMode === "all") return POINTS;
+    if (currentMode === "commonly") return POINTS.filter(p => p.common);
+    const catMap = {
+        lung:"肺", heart:"心", pericardium:"心包", li:"大肠", si:"小肠", sj:"三焦",
+        st:"胃", sp:"脾", bl:"膀胱", kid:"肾", gb:"胆", lr:"肝", du:"督脉", ren:"任脉"
+    };
+    return POINTS.filter(p => p.meridian.includes(catMap[currentMode] || currentMode));
+}
+
+function randomQuestion() {
+    const pool = getFiltered();
+    if (!pool.length) return null;
+    const pt = pool[Math.floor(Math.random() * pool.length)];
+    const type = Math.random();
+    let q, hint, answer;
+    if (type < 0.33) {
+        q = `「${pt.name}」属于哪条经脉？`;
+        hint = "";
+        answer = pt.meridian;
+    } else if (type < 0.66) {
+        q = `「${pt.name}」的定位是什么？`;
+        hint = `归经：${pt.meridian}`;
+        answer = pt.loc;
+    } else {
+        const clues = pt.loc.replace(/[0-9]/g, "＿").replace(/寸/g, "＿").substring(0, pt.loc.length/2);
+        q = `以下哪个穴位的定位是「${clues}...」？`;
+        hint = "推断该穴位的名称";
+        answer = pt.name;
+        // For this type, need options
+    }
+    return { type: type < 0.66 ? "open" : "options", point: pt, question: q, hint: hint, answer: answer };
+}
+
+function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    event.target.classList.add("active");
+    nextQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+    let q;
+    for (let i = 0; i < 20; i++) {
+        q = randomQuestion();
+        if (q) break;
+    }
+    if (!q) { document.getElementById("question").textContent = "暂无题目"; return; }
+    currentQuestion = q;
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("hint").textContent = q.hint;
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("submitBtn").style.display = "";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("skipBtn").style.display = "";
+
+    const area = document.getElementById("answerArea");
+    if (q.type === "open") {
+        area.innerHTML = `<input type="text" class="answer-input" id="answerInput" placeholder="输入你的答案..." autocomplete="off">`;
+        document.getElementById("answerInput").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
+    } else {
+        const pool = getFiltered().filter(p => p.name !== q.point.name).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [q.point.name, ...pool.map(p => p.name)].sort(() => Math.random() - 0.5);
+        area.innerHTML = `<div class="options">${options.map(o => `<button class="option-btn" onclick="selectOption(this,'${o}')">${o}</button>`).join("")}</div>`;
+    }
+}
+
+let selectedOption = null;
+function selectOption(el, val) {
+    if (answered) return;
+    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("chosen"));
+    el.classList.add("chosen");
+    selectedOption = val;
+}
+
+function normalize(s) { return s.replace(/[（(].*?[）)]/g, "").replace(/\s/g, "").replace(/[。，、]/g, "").toLowerCase(); }
+
+function checkAnswer() {
+    if (answered || !currentQuestion) return;
+    answered = true;
+    let userAnswer;
+    if (currentQuestion.type === "open") {
+        userAnswer = document.getElementById("answerInput").value.trim();
+    } else {
+        userAnswer = selectedOption || "";
+    }
+    const fb = document.getElementById("feedback");
+    const correct = currentQuestion.type === "open"
+        ? normalize(userAnswer).includes(normalize(currentQuestion.answer)) || normalize(currentQuestion.answer).includes(normalize(userAnswer))
+        : userAnswer === currentQuestion.answer;
+
+    if (correct) {
+        correctCount++; streak++;
+        fb.className = "feedback show correct";
+        fb.innerHTML = `✅ 正确！<br><strong>${currentQuestion.point.name}</strong> · ${currentQuestion.point.meridian}<br>定位：${currentQuestion.point.loc}`;
+    } else {
+        wrongCount++; streak = 0;
+        fb.className = "feedback show wrong";
+        fb.innerHTML = `❌ 错误<br>正确答案：<strong>${currentQuestion.answer}</strong><br>${currentQuestion.point.name} · ${currentQuestion.point.meridian}<br>定位：${currentQuestion.point.loc}`;
+    }
+
+    if (currentQuestion.type === "open") document.getElementById("answerInput").disabled = true;
+    document.querySelectorAll(".option-btn").forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentQuestion.answer) b.classList.add("correct");
+        if (b.classList.contains("chosen") && b.textContent !== currentQuestion.answer) b.classList.add("wrong");
+    });
+    document.getElementById("submitBtn").style.display = "none";
+    document.getElementById("skipBtn").style.display = "none";
+    document.getElementById("nextBtn").style.display = "";
+    updateStats();
+}
+
+function nextQuestion() {
+    showQuestion();
+}
+
+function updateStats() {
+    document.getElementById("correctCount").textContent = correctCount;
+    document.getElementById("wrongCount").textContent = wrongCount;
+    const total = correctCount + wrongCount;
+    document.getElementById("accuracy").textContent = total ? Math.round(correctCount / total * 100) + "%" : "--";
+    document.getElementById("streak").textContent = streak;
+}
+
+showQuestion();
+</script>
+</body>
+</html>

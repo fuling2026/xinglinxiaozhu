@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杏林小筑 — 针灸推拿知识站</title>
+    <style>
+        :root {
+            --primary: #8B3A3A;
+            --primary-light: #B55A5A;
+            --secondary: #C17F59;
+            --bg: #FDF8F0;
+            --card: #FFFFFF;
+            --text: #3C2415;
+            --text-light: #6B5344;
+            --accent: #4A7C59;
+            --accent-light: #E8F0E0;
+            --border: #E8DFD2;
+            --shadow: 0 2px 16px rgba(60, 36, 21, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(253, 248, 240, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .nav-logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 24px 60px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .hero h1 .dot {
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(139, 58, 58, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ── Section Common ── */
+        section {
+            padding: 80px 24px;
+        }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 48px;
+            font-size: 0.95rem;
+        }
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 0 auto 48px;
+            border-radius: 2px;
+        }
+
+        /* ── Knowledge Cards ── */
+        #knowledge {
+            background: #fff;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        .tag-acupuncture { background: #FFF0F0; color: #8B3A3A; }
+        .tag-tuina { background: #F0F4FF; color: #4A6099; }
+        .tag-wellness { background: #F0F8F0; color: #4A7C59; }
+        .tag-classics { background: #FFF8E8; color: #C17F59; }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        .card-date {
+            display: block;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #b0a090;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F5EDE0, #E8DFD2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto;
+            color: var(--primary);
+            box-shadow: 0 4px 20px rgba(139, 58, 58, 0.12);
+        }
+        .about-text h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .about-tag {
+            background: var(--bg);
+            color: var(--text);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+        }
+
+        /* ── Contact ── */
+        #contact {
+            background: linear-gradient(180deg, var(--bg), #F5EDE0);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .contact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.25s;
+        }
+        .contact-card:hover {
+            box-shadow: var(--shadow);
+        }
+        .contact-icon {
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+        }
+        .contact-card h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .contact-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                border-bottom: 1px solid var(--border);
+                padding: 8px 0;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links a {
+                display: block;
+                padding: 14px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-tags {
+                justify-content: center;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 56px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Navigation ── -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">杏林<span>小筑</span></a>
+            <button class="nav-toggle" aria-label="菜单" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#knowledge">知识库</a></li>
+                <li><a href="#tools">学习工具</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ── Hero ── -->
+    <section id="home" class="hero">
+        <div class="hero-badge">🌿 针灸推拿 · 研究生在读</div>
+        <h1>以针为笔<span class="dot">·</span>以心为药</h1>
+        <p>
+            分享中医经典、针灸技法、推拿手法与养生心得。<br>
+            用现代的方式，传承千年智慧。
+        </p>
+        <div class="hero-cta">
+            <a href="#knowledge" class="btn btn-primary">浏览知识库</a>
+            <a href="#about" class="btn btn-outline">了解更多</a>
+        </div>
+    </section>
+
+    <!-- ── Knowledge ── -->
+    <section id="knowledge">
+        <div class="section-inner">
+            <h2 class="section-title">📚 知识库</h2>
+            <p class="section-subtitle">临床心得、经典研读、养生科普，持续更新中</p>
+            <div class="section-divider"></div>
+
+            <div class="card-grid">
+                <!-- Card 1 -->
+                <a href="posts/huangdi-neijing-routine.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-classic">经典</span>
+                    <h3>《黄帝内经》里的「起居有常」到底怎么做？</h3>
+                    <p>「起居有常」不只是早睡早起——结合《四气调神大论》，聊聊四季作息与子午觉的实操方法。</p>
+                    <span class="card-date">2026-07-15</span>
+                </article>
+                </a>
+<!-- Card 2 -->
+                <a href="posts/neck-self-care.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-tuina">推拿</span>
+                    <h3>颈椎不适的自我松解三式</h3>
+                    <p>低头族的自救指南：风池穴按揉、斜方肌拉伸、收下巴训练，三套方法每天10分钟。</p>
+                    <span class="card-date">2026-07-22</span>
+                </article>
+                </a>
+<!-- Card 3 -->
+                <a href="posts/acupressure-back-pain.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-acupuncture">针灸</span>
+                    <h3>久坐腰痛？这两个穴位比按摩椅还管用</h3>
+                    <p>肾俞穴+委中穴——「腰背委中求」的经典应用，在家就能操作的穴位按揉法。</p>
+                    <span class="card-date">2026-07-28</span>
+                </article>
+                </a>
+<!-- Card 4 -->
+                <a href="posts/moxibustion-guide.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-wellness">养生</span>
+                    <h3>艾灸新手全攻略：选艾、操作、禁忌一篇通</h3>
+                    <p>市面艾条种类繁多，怎么挑？灸多久合适？哪些人不宜灸？写给零基础朋友的入门指南。</p>
+                    <span class="card-date">2026-07-10</span>
+                </article>
+                </a>
+<!-- Card 5 -->
+                <a href="posts/facial-paralysis-acupuncture.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-acupuncture">针灸</span>
+                    <h3>面瘫的分期针灸治疗思路</h3>
+                    <p>面瘫治疗讲究分期辨证——急性期宜浅刺轻刺激，恢复期可加电针与透刺。</p>
+                    <span class="card-date">2026-07-05</span>
+                </article>
+                </a>
+<!-- Card 6 -->
+                <a href="posts/frozen-shoulder-tuina.html" class="card-link">
+                <article class="card">
+                    <span class="card-tag tag-tuina">推拿</span>
+                    <h3>肩周炎的推拿松解：从僵硬到活动自如</h3>
+                    <p>肩周炎俗称「五十肩」，详解摇法、扳法、弹拨法的操作要点与安全边界。</p>
+                    <span class="card-date">2026-06-28</span>
+                </article>
+                </a>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <a href="tools/full-plan.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #4A7C59;">
+                    <span class="card-tag" style="background:#E8F0E0;color:#4A7C59;">📅 规划</span>
+                    <h3>全年学习总体规划</h3>
+                    <p>5阶段覆盖全年：入学前打基础 → 经典备考 → 寒假执医启动 → 最终冲刺。含每日时间表。</p>
+                </article>
+                </a>
+                <a href="tools/meridian-quiz.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #3A7BB5;">
+                    <span class="card-tag" style="background:#E8F4FD;color:#3A7BB5;">🩻 自测</span>
+                    <h3>经络腧穴自测</h3>
+                    <p>140+穴位数据库，可按经脉筛选。随机出题检测定位、归经，实时计分追踪掌握程度。</p>
+                </article>
+                </a>
+                <a href="tools/tcm-theory-quiz.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #B53A3A;">
+                    <span class="card-tag" style="background:#FDE8E8;color:#B53A3A;">📝 题库</span>
+                    <h3>中医基础理论题库</h3>
+                    <p>45+选择题覆盖阴阳五行、藏象、气血津液、病因病机、四诊辨证、针灸治疗、经典条文七大板块。</p>
+                </article>
+                </a>
+                <a href="tools/case-analysis.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #D4A853;">
+                    <span class="card-tag" style="background:#FFF8E7;color:#D4A853;">🏥 病案</span>
+                    <h3>临床病案分析练习</h3>
+                    <p>面瘫、颈椎病、腰痛、失眠、肩周炎5例典型病案，附六步辨证论治框架与参考答案。</p>
+                </article>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ── Tools ── -->
+    <section id="tools">
+        <div class="section-inner">
+            <h2 class="section-title">🛠️ 学习工具箱</h2>
+            <p class="section-subtitle">30天入学冲刺 · 夯实基础 · 提升技能</p>
+            <div class="section-divider"></div>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <a href="tools/study-plan.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #4A7C59;">
+                    <span class="card-tag" style="background:#E8F0E0;color:#4A7C59;">📋 计划</span>
+                    <h3>30天入学冲刺计划</h3>
+                    <p>分三阶段系统复习：基础巩固(13天) → 技能提升(14天) → 综合冲刺(4天)。每日任务可追踪完成。</p>
+                </article>
+                </a>
+                <a href="tools/meridian-quiz.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #3A7BB5;">
+                    <span class="card-tag" style="background:#E8F4FD;color:#3A7BB5;">🩻 自测</span>
+                    <h3>经络腧穴自测</h3>
+                    <p>140+穴位数据库，可按经脉筛选。随机出题检测定位、归经，实时计分追踪掌握程度。</p>
+                </article>
+                </a>
+                <a href="tools/tcm-theory-quiz.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #B53A3A;">
+                    <span class="card-tag" style="background:#FDE8E8;color:#B53A3A;">📝 题库</span>
+                    <h3>中医基础理论题库</h3>
+                    <p>45+选择题覆盖阴阳五行、藏象、气血津液、病因病机、四诊辨证、针灸治疗、经典条文七大板块。</p>
+                </article>
+                </a>
+                <a href="tools/case-analysis.html" class="card-link">
+                <article class="card" style="border-left: 4px solid #D4A853;">
+                    <span class="card-tag" style="background:#FFF8E7;color:#D4A853;">🏥 病案</span>
+                    <h3>临床病案分析练习</h3>
+                    <p>面瘫、颈椎病、腰痛、失眠、肩周炎5例典型病案，附六步辨证论治框架与参考答案。</p>
+                </article>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section id="about">
+        <div class="section-inner">
+            <h2 class="section-title">👤 关于我</h2>
+            <p class="section-subtitle">一个在中医道路上不断前行的学子</p>
+            <div class="section-divider"></div>
+
+            <div class="about-grid">
+                <div class="about-avatar">🌿</div>
+                <div class="about-text">
+                    <h3>你好，我是一名针灸推拿专业的研究生</h3>
+                    <p>你好，我是 茯苓，即将于 2026 年 9 月进入山西中医药大学攻读针灸推拿学硕士学位。
+本科期间我系统学习了中医基础理论、经络腧穴学、推拿手法学等课程，并在太原市中医院及山西省人民医院完成了临床实习，积累了一定的针灸推拿实操经验。
+我始终相信，中医的核心在于「以人为本」——针灸不只是扎针，推拿不只是用力，每一次治疗都是一次与身体的对话。这个站点是我学习路上的笔记，也是与同道交流的一方小天地。
+如果你也对中医感兴趣，欢迎一起交流探讨。</p>
+                    <p>我相信中医的价值不仅在于治病，更在于「治未病」——帮助人们建立健康的生活方式。这个站点是我学习与实践的记录，也是和同行交流的平台。</p>
+                    <p>如果你对针灸推拿感兴趣，或者有相关问题想交流，欢迎联系我。</p>
+                    <div class="about-tags">
+                        <span class="about-tag">针灸推拿学</span>
+                        <span class="about-tag">中医经典</span>
+                        <span class="about-tag">临床实践</span>
+                        <span class="about-tag">养生科普</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact">
+        <div class="section-inner">
+            <h2 class="section-title">📬 联系我</h2>
+            <p class="section-subtitle">欢迎交流、合作、提出建议</p>
+            <div class="section-divider"></div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h4>邮箱</h4>
+                    <p>jinziting130@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h4>微信</h4>
+                    <p>bjyxszd525034</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📕</div>
+                    <h4>小红书</h4>
+                    <p>@94134289859</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🐙</div>
+                    <h4>GitHub</h4>
+                    <p>github.com/yourname</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer>
+        <p>© 2026 杏林小筑 · 用 <a href="#">Codex</a> 搭建 · 持续更新中</p>
+    </footer>
+
+</body>
+</html>

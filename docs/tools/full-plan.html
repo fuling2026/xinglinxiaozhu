@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全年学习规划 — 杏林小筑</title>
+<style>
+:root { --pri: #8B3A3A; --bg: #FDF8F0; --card: #FFFFFF; --txt: #3C2415; --txt2: #6B5344; --ac: #4A7C59; --acl: #E8F0E0; --brd: #E8DFD2; --rad: 12px; --gold: #D4A853; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); line-height:1.8; }
+.back { display:inline-block; padding:10px 20px; margin:20px 0 0 20px; color:var(--pri); text-decoration:none; font-weight:600; border:2px solid var(--pri); border-radius:8px; }
+.back:hover { background:var(--pri); color:#fff; }
+.container { max-width:900px; margin:40px auto; padding:0 24px 80px; }
+h1 { font-size:1.8rem; color:var(--pri); margin-bottom:4px; }
+.sub { color:var(--txt2); margin-bottom:28px; font-size:0.95rem; }
+.timeline { display:flex; gap:0; margin-bottom:32px; flex-wrap:wrap; }
+.tl-item { flex:1; min-width:140px; text-align:center; padding:16px 10px; background:var(--card); border-radius:var(--rad); box-shadow:0 2px 8px rgba(0,0,0,0.04); margin:4px; border-top:4px solid var(--ac); }
+.tl-item.now { border-top-color:var(--pri); background:#FDF5F5; }
+.tl-item h3 { font-size:0.85rem; color:var(--pri); margin-bottom:6px; }
+.tl-item p { font-size:0.75rem; color:var(--txt2); line-height:1.5; }
+.tl-item .exam { display:inline-block; background:#FFE0E0; color:#C62828; padding:2px 8px; border-radius:8px; font-size:0.7rem; font-weight:700; margin-top:4px; }
+.phase { background:var(--card); border-radius:var(--rad); padding:24px 28px; margin-bottom:20px; box-shadow:0 2px 12px rgba(60,36,21,0.05); border-left:5px solid var(--ac); }
+.phase.current { border-left-color:var(--pri); }
+.phase h2 { font-size:1.15rem; color:var(--pri); margin-bottom:12px; }
+.schedule { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.85rem; }
+.schedule td, .schedule th { padding:8px 10px; border:1px solid var(--brd); text-align:center; }
+.schedule th { background:var(--acl); color:var(--ac); font-weight:700; font-size:0.8rem; }
+.schedule .time { color:var(--txt2); font-size:0.8rem; white-space:nowrap; }
+.schedule .subject { font-weight:600; color:var(--pri); font-size:0.82rem; }
+.schedule .note { color:var(--txt2); font-size:0.75rem; }
+.week-rot { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; margin:12px 0; }
+.rot-day { background:var(--acl); border-radius:6px; padding:10px; text-align:center; font-size:0.8rem; }
+.rot-day strong { display:block; color:var(--ac); font-size:0.85rem; }
+.tip-box { background:#FFF8E7; border:1px solid var(--gold); border-radius:var(--rad); padding:18px 22px; margin:20px 0; font-size:0.9rem; }
+.tip-box h3 { color:var(--gold); margin-bottom:6px; font-size:0.95rem; }
+.vs { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+.vs-card { flex:1; min-width:200px; background:var(--card); border-radius:var(--rad); padding:16px; box-shadow:0 2px 8px rgba(0,0,0,0.04); text-align:center; }
+.vs-card .big { font-size:2rem; font-weight:800; }
+.vs-card .big.red { color:#C62828; }
+.vs-card .big.green { color:var(--ac); }
+.vs-card .big.blue { color:#3A7BB5; }
+.vs-card .lbl { font-size:0.8rem; color:var(--txt2); }
+footer { text-align:center; padding:40px 24px; color:var(--txt2); font-size:0.85rem; border-top:1px solid var(--brd); margin-top:20px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="back">← 返回首页</a>
+<div class="container">
+<h1>📅 全年学习总体规划</h1>
+<p class="sub">2026年8月 → 2027年8月 · 目标：中医经典考试 + 执业医师资格证 + 技能提升</p>
+
+<!-- Timeline -->
+<div class="timeline">
+<div class="tl-item now"><h3>🔰 第一阶段</h3><p>8/4 - 9/3<br>入学前打基础<br>练车3h/天</p></div>
+<div class="tl-item"><h3>📚 第二阶段</h3><p>9/4 - 10/31<br>第一学期前半<br>经典一级二级</p></div>
+<div class="tl-item"><h3>⏰ 第三阶段</h3><p>11/1 - 12/31<br>经典备考冲刺<br><span class="exam">年末考</span></p></div>
+<div class="tl-item"><h3>🔥 第四阶段</h3><p>1/1 - 2/28<br>寒假执医启动<br>自由时间多</p></div>
+<div class="tl-item"><h3>🏁 第五阶段</h3><p>3/1 - 8月<br>执医最终冲刺<br><span class="exam">8月考试</span></p></div>
+</div>
+
+<!-- Phase 1: NOW -->
+<div class="phase current">
+<h2>🔰 第一阶段：入学前打基础（8/4 - 9/3，30天）</h2>
+<p style="color:var(--txt2);margin-bottom:12px;">练车每天3h，学习时间约4h/天 · 不能太满，重在养成习惯</p>
+
+<h3 style="color:var(--ac);margin-bottom:8px;">🕗 每日时间表</h3>
+<table class="schedule">
+<tr><th>时段</th><th>内容</th><th>时长</th><th>说明</th></tr>
+<tr><td class="time">7:30-8:00</td><td class="subject">英语晨读</td><td>30min</td><td class="note">背单词20个 + 读一篇短文</td></tr>
+<tr><td class="time">8:10-9:30</td><td class="subject">主科A（轮换）</td><td>80min</td><td class="note">见下方轮换表</td></tr>
+<tr><td class="time">9:30-9:45</td><td class="subject">休息</td><td>15min</td><td class="note">拉伸、喝水</td></tr>
+<tr><td class="time">9:45-11:15</td><td class="subject">主科B（轮换）</td><td>90min</td><td class="note">见下方轮换表</td></tr>
+<tr><td class="time">11:15-14:15</td><td class="subject">午餐 + 🚗 练车</td><td>3h</td><td class="note">——</td></tr>
+<tr><td class="time">14:30-15:10</td><td class="subject">经络穴位自测</td><td>40min</td><td class="note">用自测工具，每天20穴</td></tr>
+<tr><td class="time">15:20-15:50</td><td class="subject">技能练习</td><td>30min</td><td class="note">指力/手法/穴位定位</td></tr>
+<tr><td class="time">20:00-20:30</td><td class="subject">轻复习</td><td>30min</td><td class="note">回顾当天内容，标记疑问</td></tr>
+</table>
+
+<h3 style="color:var(--ac);margin:16px 0 8px;">📋 主科轮换表（每周循环）</h3>
+<div class="week-rot">
+<div class="rot-day"><strong>周一</strong>中医基础理论<br>英语语法</div>
+<div class="rot-day"><strong>周二</strong>正常人体解剖<br>中医诊断学</div>
+<div class="rot-day"><strong>周三</strong>中医基础理论<br>影像学入门</div>
+<div class="rot-day"><strong>周四</strong>正常人体解剖<br>英语阅读</div>
+<div class="rot-day"><strong>周五</strong>中医经典(内经)<br>经络穴位强化</div>
+<div class="rot-day"><strong>周六</strong>中医经典(伤寒)<br>针灸技能练习</div>
+<div class="rot-day"><strong>周日</strong>周复习+补漏<br>或 休息半天</div>
+</div>
+<p style="color:var(--txt2);font-size:0.8rem;margin-top:4px;">主科A=第一门，主科B=第二门。每天英语30min + 经络自测40min + 技能30min 固定不变</p>
+</div>
+
+<!-- Phase 2: Semester first half -->
+<div class="phase">
+<h2>📚 第二阶段：第一学期前半（9/4 - 10/31，8周）</h2>
+<p style="color:var(--txt2);margin-bottom:12px;">白天有课 + 练车3h → 自修时间压缩到2-3h/天</p>
+
+<h3 style="color:var(--ac);margin-bottom:8px;">🕗 学期中每日安排（周一至周五）</h3>
+<table class="schedule">
+<tr><th>时段</th><th>内容</th><th>时长</th><th>说明</th></tr>
+<tr><td class="time">7:00-7:30</td><td class="subject">英语</td><td>30min</td><td class="note">单词+听力（可通勤时做）</td></tr>
+<tr><td class="time">白天</td><td class="subject">上课</td><td>—</td><td class="note">课堂认真听，尤其经典课</td></tr>
+<tr><td class="time">课后</td><td class="subject">🚗 练车</td><td>3h</td><td class="note">——</td></tr>
+<tr><td class="time">19:30-20:30</td><td class="subject">中医经典复习</td><td>60min</td><td class="note">当天课程内容消化+背诵</td></tr>
+<tr><td class="time">20:40-21:20</td><td class="subject">经络穴位/解剖</td><td>40min</td><td class="note">用自测工具轮换练习</td></tr>
+<tr><td class="time">21:20-21:40</td><td class="subject">当日回顾</td><td>20min</td><td class="note">整理笔记</td></tr>
+</table>
+<p style="color:var(--txt2);font-size:0.8rem;">周末可加倍经典复习时间，另加1h针灸推拿手法练习</p>
+</div>
+
+<!-- Phase 3: Classics exam prep -->
+<div class="phase">
+<h2>⏰ 第三阶段：经典备考冲刺（11/1 - 12/31，8周）</h2>
+<p style="color:var(--txt2);margin-bottom:12px;">中医经典一、二、三级年末考试，优先级最高</p>
+
+<table class="schedule">
+<tr><th>时段</th><th>内容</th><th>时长</th></tr>
+<tr><td class="time">7:00-7:30</td><td class="subject">英语（保持）</td><td>30min</td></tr>
+<tr><td class="time">19:00-20:30</td><td class="subject">🔥 中医经典背诵+理解</td><td>90min</td></tr>
+<tr><td class="time">20:40-21:20</td><td class="subject">经典题目练习/默写</td><td>40min</td></tr>
+<tr><td class="time">21:20-21:40</td><td class="subject">经络穴位保持手感</td><td>20min</td></tr>
+</table>
+<p style="color:var(--txt2);font-size:0.8rem;">经典一级：内经选读 · 经典二级：伤寒论 · 经典三级：金匮要略/温病<br>周末每天3h经典+1h针灸推拿手法</p>
+</div>
+
+<!-- Phase 4: Winter break -->
+<div class="phase">
+<h2>🔥 第四阶段：寒假执医启动（1/1 - 2/28，8周）</h2>
+<p style="color:var(--txt2);margin-bottom:12px;">无课、不练车，时间充裕。执医考试内容全覆盖启动</p>
+
+<h3 style="color:var(--ac);margin-bottom:8px;">执医考试科目权重</h3>
+<div class="vs">
+<div class="vs-card"><div class="big red">35%</div><div class="lbl">中医基础<br>中基+中诊+中药+方剂</div></div>
+<div class="vs-card"><div class="big green">30%</div><div class="lbl">中医临床<br>内科+外科+妇科+儿科+针灸</div></div>
+<div class="vs-card"><div class="big blue">35%</div><div class="lbl">西医+综合<br>诊断+内科+传染+伦理+法规</div></div>
+</div>
+
+<h3 style="color:var(--ac);margin:16px 0 8px;">🕗 寒假每日安排</h3>
+<table class="schedule">
+<tr><th>时段</th><th>内容</th><th>时长</th></tr>
+<tr><td class="time">7:30-8:00</td><td class="subject">英语</td><td>30min</td></tr>
+<tr><td class="time">8:30-10:00</td><td class="subject">执医：中医基础科目</td><td>90min</td></tr>
+<tr><td class="time">10:20-11:30</td><td class="subject">执医：西医科目</td><td>70min</td></tr>
+<tr><td class="time">14:00-15:30</td><td class="subject">执医：中医临床科目</td><td>90min</td></tr>
+<tr><td class="time">15:50-16:40</td><td class="subject">针灸推拿技能练习</td><td>50min</td></tr>
+<tr><td class="time">20:00-20:40</td><td class="subject">经络穴位+解剖复习</td><td>40min</td></tr>
+</table>
+</div>
+
+<!-- Phase 5: Final push -->
+<div class="phase">
+<h2>🏁 第五阶段：执医最终冲刺（3/1 - 8月考试）</h2>
+<p style="color:var(--txt2);margin-bottom:12px;">第二学期课程+执医复习并进，逐步加大刷题量</p>
+
+<table class="schedule">
+<tr><th>时期</th><th>重点</th><th>每日复习量</th></tr>
+<tr><td>3月-4月</td><td class="subject">二轮系统复习</td><td class="note">按科目刷题，每天2h</td></tr>
+<tr><td>5月-6月</td><td class="subject">技能考试准备</td><td class="note">操作+病例分析，每天1.5h</td></tr>
+<tr><td>7月-考前</td><td class="subject">真题模拟冲刺</td><td class="note">全真模拟卷，每天2.5h</td></tr>
+</table>
+</div>
+
+<!-- Summary -->
+<div class="tip-box">
+<h3>💡 关键原则</h3>
+<p><strong>1. 每天固定项（雷打不动）：</strong>英语30min + 经络穴位20min=50min底线</p>
+<p><strong>2. 阶段重心只有一个：</strong>8-9月打基础 → 9-12月攻经典 → 1-8月攻执医</p>
+<p><strong>3. 针灸推拿不中断：</strong>每周至少2次手法练习，穴位自测每天保持</p>
+<p><strong>4. 周日为弹性日：</strong>可补漏、可休息，不排新内容</p>
+<p><strong>5. 影像学贯穿在解剖学习中：</strong>不单独占用大量时间</p>
+</div>
+
+<div style="text-align:center;margin:32px 0;">
+<a href="study-plan.html" style="display:inline-block;padding:12px 28px;background:var(--pri);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;margin-right:12px;">📋 30天入学冲刺</a>
+<a href="meridian-quiz.html" style="display:inline-block;padding:12px 28px;background:var(--ac);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;margin-right:12px;">🩻 经络自测</a>
+<a href="tcm-theory-quiz.html" style="display:inline-block;padding:12px 28px;background:#B53A3A;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">📝 理论题库</a>
+</div>
+</div>
+<footer><p>© 2026 杏林小筑 · 学习工具</p></footer>
+</body>
+</html>

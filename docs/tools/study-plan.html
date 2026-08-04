@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30天入学冲刺计划 — 杏林小筑</title>
+    <style>
+        :root { --primary: #8B3A3A; --primary-light: #B55A5A; --bg: #FDF8F0; --card: #FFFFFF; --text: #3C2415; --text-light: #6B5344; --accent: #4A7C59; --accent-light: #E8F0E0; --border: #E8DFD2; --shadow: 0 2px 16px rgba(60,36,21,0.06); --radius: 12px; --gold: #D4A853; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif; background: var(--bg); color: var(--text); line-height: 1.9; }
+        .back { display: inline-block; padding: 10px 20px; margin: 20px 0 0 20px; color: var(--primary); text-decoration: none; font-weight: 600; border: 2px solid var(--primary); border-radius: 8px; transition: all 0.2s; }
+        .back:hover { background: var(--primary); color: #fff; }
+        .container { max-width: 860px; margin: 40px auto; padding: 0 24px 80px; }
+        .tag { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 4px 14px; border-radius: 14px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
+        h1 { font-size: 2rem; color: var(--primary); margin-bottom: 8px; }
+        .subtitle { color: var(--text-light); font-size: 1rem; margin-bottom: 36px; }
+        .progress-bar { background: var(--border); border-radius: 20px; height: 12px; margin-bottom: 40px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, var(--accent), var(--primary-light)); height: 100%; width: 0%; border-radius: 20px; transition: width 0.5s; }
+        .phase { background: var(--card); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 5px solid var(--accent); }
+        .phase h2 { font-size: 1.3rem; color: var(--primary); margin-bottom: 16px; }
+        .phase h3 { font-size: 1rem; color: var(--secondary); margin: 16px 0 8px; }
+        .phase ul { margin: 0 0 12px 20px; }
+        .phase li { margin-bottom: 6px; font-size: 0.95rem; }
+        .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px,1fr)); gap: 8px; margin-top: 20px; }
+        .day-box { text-align: center; padding: 6px 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; user-select: none; }
+        .day-box.pending { background: #F0EAE0; color: #B8A898; }
+        .day-box.done { background: var(--accent-light); color: var(--accent); }
+        .day-box:hover { transform: scale(1.05); }
+        .tip-box { background: #FFF8E7; border: 1px solid var(--gold); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+        .tip-box h3 { color: var(--gold); margin-bottom: 8px; }
+        .subject-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; margin-right: 6px; }
+        .tag-meridian { background: #E8F4FD; color: #3A7BB5; }
+        .tag-theory { background: #FDE8E8; color: #B53A3A; }
+        .tag-needle { background: #E8FDE8; color: #3A8B3A; }
+        .tag-tuina { background: #FDE8F4; color: #B53A7B; }
+        .tag-anatomy { background: #E8E4FD; color: #5A3AB5; }
+        .tag-diag { background: #FDF4E8; color: #B57A3A; }
+        .tag-classic { background: #E4F4FD; color: #3A6BB5; }
+        .btn { display: inline-block; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: all 0.2s; border: none; }
+        .btn-primary { background: var(--primary); color: #fff; margin-right: 12px; }
+        .btn-primary:hover { background: var(--primary-light); }
+        footer { text-align: center; padding: 40px 24px; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← 返回首页</a>
+    <div class="container">
+        <span class="tag">学习工具</span>
+        <h1>📋 30天入学冲刺计划</h1>
+        <p style="text-align:center;margin-bottom:8px;"><a href="full-plan.html" style="color:#4A7C59;font-weight:600;text-decoration:underline;">→ 查看全年总体规划（含执医+经典考试）</a></p>
+<p class="subtitle">2026年8月4日 → 9月3日 · 目标：巩固基础 + 应对考试 + 提升技能</p>
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+        <p style="text-align:center;color:var(--text-light);font-size:0.85rem;">点击日期方块标记完成 <span id="doneCount">0</span>/30</p>
+
+        <!-- Phase 1 -->
+        <div class="phase">
+            <h2>📚 第一阶段：基础巩固（8/4 - 8/16，13天）</h2>
+            <p style="color:var(--text-light);margin-bottom:16px;">目标：系统复习本科核心课程，扫清知识盲点</p>
+            <h3>经络腧穴学（4天）<span class="subject-tag tag-meridian">每日2h</span></h3>
+            <ul>
+                <li>重点：十四经循行路线默画 + 361个经穴定位/主治归类</li>
+                <li>方法：每天默画2-3条经络巡行，标记重点穴位；用自测工具每日抽检20穴</li>
+                <li>自检标准：随机说出穴名→准确说出归经、定位、主治3项</li>
+            </ul>
+            <h3>中医基础理论（3天）<span class="subject-tag tag-theory">每日2h</span></h3>
+            <ul>
+                <li>重点：阴阳五行学说、藏象学说、气血津液、病因病机</li>
+                <li>方法：画思维导图串联各章节，做选择题自测（用下方题库）</li>
+                <li>自检标准：能完整阐述五脏六腑的生理功能及相互关系</li>
+            </ul>
+            <h3>中医诊断学（3天）<span class="subject-tag tag-diag">每日2h</span></h3>
+            <ul>
+                <li>重点：望闻问切四诊合参、八纲辨证、脏腑辨证</li>
+                <li>方法：对照病案做辨证练习，强化舌诊/脉诊要点记忆</li>
+                <li>自检标准：拿到一个病例能说出辨证思路和证型</li>
+            </ul>
+            <h3>正常人体解剖学（3天）<span class="subject-tag tag-anatomy">每日1.5h</span></h3>
+            <ul>
+                <li>重点：运动系统（骨骼肌、骨连结）、神经系统（脊神经、脑神经）</li>
+                <li>方法：对照解剖图谱复习，重点掌握针灸推拿相关的体表标志和神经分布</li>
+                <li>自检标准：能准确指认主要骨性标志、肌肉起止点、危险三角区</li>
+            </ul>
+            <div class="day-grid" id="phase1"></div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase" style="border-left-color: var(--primary);">
+            <h2>🩺 第二阶段：技能提升（8/17 - 8/30，14天）</h2>
+            <p style="color:var(--text-light);margin-bottom:16px;">目标：强化操作技能 + 临床思维训练</p>
+            <h3>刺法灸法学（3天）<span class="subject-tag tag-needle">每日2h</span></h3>
+            <ul>
+                <li>重点：毫针刺法（进针、行针、补泻手法）、电针、三棱针、皮肤针</li>
+                <li>方法：用手指/纸垫练指力；回顾各种补泻手法的操作要点和适应症</li>
+                <li>实操：每天练指力15分钟，模拟进针手法</li>
+            </ul>
+            <h3>推拿手法学（3天）<span class="subject-tag tag-tuina">每日2h</span></h3>
+            <ul>
+                <li>重点：㨰法、一指禅推法、揉法、按法、拿法、摇法、扳法、弹拨法</li>
+                <li>方法：对照手法学教材，逐个手法回顾动作要领、适应症、禁忌症</li>
+                <li>实操：每天练习㨰法和一指禅推法各10分钟</li>
+            </ul>
+            <h3>针灸治疗学（4天）<span class="subject-tag tag-needle">每日2h</span></h3>
+            <ul>
+                <li>重点：内科病症（中风、面瘫、头痛、腰痛、不寐）、骨伤科病症的针灸处方</li>
+                <li>方法：按病症分类整理针灸处方（主穴+配穴），理解配穴思路</li>
+                <li>自检标准：看到病症能说出针灸处方及配穴原理</li>
+            </ul>
+            <h3>临床病案分析（4天）<span class="subject-tag tag-diag">每日1.5h</span></h3>
+            <ul>
+                <li>方法：用病案分析框架，每天做2-3个真实病案的辨证施治练习</li>
+                <li>覆盖：面瘫、颈椎病、腰痛、肩周炎、头痛、失眠、中风后遗症</li>
+            </ul>
+            <div class="day-grid" id="phase2"></div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase" style="border-left-color: var(--gold);">
+            <h2>🎯 第三阶段：综合冲刺（8/31 - 9/3，4天）</h2>
+            <p style="color:var(--text-light);margin-bottom:16px;">目标：查漏补缺 + 入学准备</p>
+            <h3>经典回顾（2天）<span class="subject-tag tag-classic">每日1.5h</span></h3>
+            <ul>
+                <li>重点：《黄帝内经》核心条文、《标幽赋》《金针赋》等针灸歌赋</li>
+                <li>方法：背诵经典条文至少10条，理解临床应用</li>
+            </ul>
+            <h3>综合自测 + 休整（2天）</h3>
+            <ul>
+                <li>用自测题库全面检测，标记薄弱环节快速回顾</li>
+                <li>整理入学资料、调整作息、保持轻松心态</li>
+            </ul>
+            <div class="day-grid" id="phase3"></div>
+        </div>
+
+        <div class="tip-box">
+            <h3>💡 每日作息建议</h3>
+            <ul>
+                <li><strong>7:00</strong> 起床，晨练15分钟（拉伸+晒太阳）</li>
+                <li><strong>8:30-11:30</strong> 高效学习（3h，中间休息15分钟）</li>
+                <li><strong>14:00-16:00</strong> 专题学习/技能练习（2h）</li>
+                <li><strong>16:30-17:30</strong> 自测/病案练习（1h）</li>
+                <li><strong>20:00-21:00</strong> 轻复习当天内容（1h）</li>
+                <li><strong>22:30</strong> 准备入睡</li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin:40px 0;">
+            <a href="meridian-quiz.html" class="btn btn-primary">🩻 经络腧穴自测</a>
+            <a href="tcm-theory-quiz.html" class="btn btn-primary" style="background:var(--accent);">📝 基础理论题库</a>
+            <a href="case-analysis.html" class="btn btn-primary" style="background:var(--secondary);">🏥 病案分析练习</a>
+        </div>
+    </div>
+    <footer><p>© 2026 杏林小筑 · 学习工具</p></footer>
+    <script>
+        const totalDays = 30;
+        const phases = [
+            { id: "phase1", start: 1, end: 13, label: "基础巩固" },
+            { id: "phase2", start: 14, end: 27, label: "技能提升" },
+            { id: "phase3", start: 28, end: 30, label: "综合冲刺" }
+        ];
+        function loadProgress() {
+            const saved = JSON.parse(localStorage.getItem("studyProgress2026") || "{}");
+            return saved;
+        }
+        function saveProgress(day) {
+            const p = loadProgress();
+            if (p[day]) { delete p[day]; } else { p[day] = true; }
+            localStorage.setItem("studyProgress2026", JSON.stringify(p));
+            render();
+        }
+        function render() {
+            const p = loadProgress();
+            const done = Object.keys(p).length;
+            document.getElementById("progress").style.width = (done / totalDays * 100) + "%";
+            document.getElementById("doneCount").textContent = done;
+            phases.forEach(ph => {
+                const grid = document.getElementById(ph.id);
+                grid.innerHTML = "";
+                for (let d = ph.start; d <= ph.end; d++) {
+                    const box = document.createElement("div");
+                    box.className = "day-box " + (p[d] ? "done" : "pending");
+                    box.textContent = d;
+                    box.title = "第" + d + "天 · " + ph.label;
+                    box.onclick = () => saveProgress(d);
+                    grid.appendChild(box);
+                }
+            });
+        }
+        render();
+    </script>
+</body>
+</html>
