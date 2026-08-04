@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经络循行穴位 — 杏林小筑</title>
+<style>
+:root { --pri:#8B3A3A; --pri2:#B55A5A; --bg:#FDF8F0; --card:#FFF; --txt:#3C2415; --t2:#6B5344; --ac:#4A7C59; --acl:#E8F0E0; --brd:#E8DFD2; --gold:#D4A853; --blue:#3A7BB5; --rad:10px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);display:flex;height:100vh;overflow:hidden}
+/* Sidebar */
+.sidebar{width:260px;min-width:260px;background:#FFF;border-right:1px solid var(--brd);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:8px}
+.sidebar-header a{color:var(--pri);text-decoration:none;font-weight:700;font-size:1.1rem}
+.sidebar-header span{color:var(--ac)}
+.mer-search{padding:10px 16px;border-bottom:1px solid var(--brd)}
+.mer-search input{width:100%;padding:8px 12px;border:1px solid var(--brd);border-radius:6px;font-size:.85rem;outline:none;background:var(--bg)}
+.mer-search input:focus{border-color:var(--pri)}
+.mer-list{flex:1;overflow-y:auto;padding:8px 0}
+.mer-cat{padding:8px 20px 4px;font-size:.7rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1px}
+.mer-item{padding:10px 20px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.9rem;transition:all .15s;border-left:3px solid transparent}
+.mer-item:hover{background:var(--acl)}
+.mer-item.active{background:var(--acl);border-left-color:var(--pri);font-weight:700;color:var(--pri)}
+.mer-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-yin{background:#B53A3A}.dot-yang{background:#3A7BB5}.dot-ren{background:#D4A853}.dot-du{background:#4A7C59}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.main-header{padding:14px 28px;border-bottom:1px solid var(--brd);background:#FFF;display:flex;align-items:center;justify-content:space-between}
+.main-header h2{font-size:1.2rem;color:var(--pri)}
+.main-header .badge{font-size:.75rem;padding:3px 12px;border-radius:12px;font-weight:600}
+.main-scroll{flex:1;overflow-y:auto;padding:28px}
+
+/* Classic Text */
+.classic-box{background:linear-gradient(135deg,#FFF8E7,#FFFDF5);border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:var(--rad);padding:20px 24px;margin-bottom:24px}
+.classic-box h3{color:var(--gold);font-size:.95rem;margin-bottom:10px}
+.classic-box p{color:var(--t2);font-size:.88rem;line-height:2;text-indent:2em}
+
+/* Body Map */
+.map-section{display:flex;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.map-panel{flex:1;min-width:280px;background:var(--card);border:1px solid var(--brd);border-radius:var(--rad);padding:16px;text-align:center}
+.map-panel h4{font-size:.85rem;color:var(--t2);margin-bottom:8px}
+.map-panel svg{max-width:100%;height:auto}
+
+/* Acupoint Grid */
+.section-title{font-size:1.05rem;color:var(--pri);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--acl)}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:28px}
+.pt-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--rad);padding:18px;cursor:pointer;transition:all .2s}
+.pt-card:hover{border-color:var(--pri);box-shadow:0 2px 12px rgba(139,58,58,.1);transform:translateY(-2px)}
+.pt-card .pt-name{font-size:1.05rem;font-weight:700;color:var(--pri);margin-bottom:2px}
+.pt-card .pt-pinyin{font-size:.75rem;color:var(--t2);margin-bottom:6px}
+.pt-card .pt-loc{font-size:.82rem;color:var(--t2);margin-bottom:8px}
+.pt-card .pt-tags{display:flex;flex-wrap:wrap;gap:4px}
+.pt-tag{font-size:.68rem;padding:2px 8px;border-radius:8px;font-weight:600}
+.pt-tag.special{background:#FFF0F0;color:#8B3A3A}
+.pt-tag.indication{background:#E8F4FD;color:#3A7BB5}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(60,36,21,.5);z-index:1000;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--rad);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.15)}
+.modal-header{padding:18px 24px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);z-index:1}
+.modal-header h3{color:var(--pri);font-size:1.15rem}
+.modal-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--t2);padding:4px 8px;border-radius:4px}
+.modal-close:hover{background:var(--bg)}
+.modal-body{padding:20px 24px}
+.modal-section{margin-bottom:16px}
+.modal-section h4{font-size:.85rem;color:var(--pri);margin-bottom:6px}
+.modal-section p,.modal-section ul{font-size:.85rem;color:var(--t2);line-height:1.8}
+.modal-section ul{padding-left:18px}
+.modal-section li{margin-bottom:3px}
+
+/* Mobile */
+@media(max-width:768px){
+body{flex-direction:column}
+.sidebar{width:100%;min-width:100%;max-height:40vh}
+.main-header h2{font-size:1rem}
+.pt-grid{grid-template-columns:1fr}
+}
+
+/* Print */
+@media print{
+.sidebar{display:none}
+.main-scroll{overflow:visible}
+.pt-card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+<div class="sidebar-header"><a href="../index.html">🌿 杏林<span>小筑</span></a></div>
+<div class="mer-search"><input type="text" id="searchInput" placeholder="🔍 搜索经络或穴位..." oninput="filterMeridians()"></div>
+<nav class="mer-list" id="merList"></nav>
+</aside>
+
+<!-- Main -->
+<main class="main">
+<div class="main-header">
+<h2 id="merTitle">手太阴肺经</h2>
+<span class="badge" id="merBadge" style="background:#FFF0F0;color:#8B3A3A">手三阴经</span>
+</div>
+<div class="main-scroll" id="mainScroll"></div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal"><div class="modal-header"><h3 id="modalTitle"></h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+<div class="modal-body" id="modalBody"></div></div>
+</div>
+
+<script>
+// ═══════════ DATA ═══════════
+const MERIDIANS = [
+{ id:"LU", name:"手太阴肺经", cat:"手三阴", catClass:"dot-yin", short:"肺经", acupoints:11,
+classic:"肺手太阴之脉，起于中焦，下络大肠，还循胃口，上膈属肺。从肺系横出腋下，下循臑内，行少阴、心主之前，下肘中，循臂内上骨下廉，入寸口，上鱼，循鱼际，出大指之端。其支者，从腕后直出次指内廉，出其端。",
+pathwayFront:"M150,380 C150,360 140,340 130,320 L120,280 C110,250 100,240 120,220 L135,195 L140,175 C140,160 130,145 125,135 L120,120 L115,110 L110,100",
+pathwaySide:"",
+points:[
+{no:7,name:"列缺",pinyin:"Lièquē",loc:"在前臂，腕掌侧远端横纹上1.5寸，拇短伸肌腱与拇长展肌腱之间",anatomy:"皮肤→皮下组织→拇长展肌腱→拇短伸肌腱→旋前方肌。浅层有前臂外侧皮神经和桡神经浅支，深层有正中神经肌支。",needling:"向上斜刺0.3~0.5寸。可灸。",func:"宣肺解表，通经活络，通调任脉","treats":"咳嗽、气喘、咽喉肿痛、偏正头痛、项强、腕臂痛","catSpec":"络穴;八脉交会穴;通任脉"},
+{no:9,name:"太渊",pinyin:"Tàiyuān",loc:"在腕前区，桡骨茎突与舟状骨之间，拇长展肌腱尺侧凹陷中",anatomy:"皮肤→皮下组织→桡侧腕屈肌腱与拇长展肌腱之间。浅层有前臂外侧皮神经和桡神经浅支，深层有桡动脉和静脉。",needling:"直刺0.3~0.5寸。可灸。避开桡动脉。",func:"宣肺止咳，通脉理血","treats":"咳嗽、气喘、咳血、胸痛、无脉症、腕臂痛","catSpec":"输穴;原穴;八会穴之脉会"},
+{no:11,name:"少商",pinyin:"Shàoshāng",loc:"在手指，拇指末节桡侧，指甲根角侧上方0.1寸",anatomy:"皮肤→皮下组织→指甲根。有指掌侧固有动脉和静脉网，分布有正中神经的指掌侧固有神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"清热利咽，开窍醒神","treats":"咽喉肿痛、发热、咳嗽、中暑、昏迷、癫狂","catSpec":"井穴"},
+{no:5,name:"尺泽",pinyin:"Chǐzé",loc:"在肘区，肘横纹上，肱二头肌腱桡侧缘凹陷中",anatomy:"皮肤→皮下组织→肱桡肌→肱肌。浅层有前臂外侧皮神经，深层有桡神经。",needling:"直刺0.8~1.2寸，或点刺出血。可灸。",func:"清肺降气，和胃理气，舒筋止痛","treats":"咳嗽、气喘、咳血、咽喉肿痛、肘臂挛痛、吐泻","catSpec":"合穴"},
+{no:1,name:"中府",pinyin:"Zhōngfǔ",loc:"在胸部，横平第1肋间隙，锁骨下窝外侧，前正中线旁开6寸",anatomy:"皮肤→皮下组织→胸大肌→胸小肌。浅层有锁骨上神经，深层有胸肩峰动脉和胸外侧神经。",needling:"向外斜刺0.5~0.8寸。不可深刺，以免伤及肺脏。可灸。",func:"清肺止咳，宽胸理气","treats":"咳嗽、气喘、胸痛、肩背痛","catSpec":"募穴"},
+{no:6,name:"孔最",pinyin:"Kǒngzuì",loc:"在前臂前区，腕掌侧远端横纹上7寸，尺泽与太渊连线上",anatomy:"皮肤→皮下组织→肱桡肌→桡侧腕屈肌→旋前圆肌。浅层有前臂外侧皮神经，深层有正中神经。",needling:"直刺0.5~1寸。可灸。",func:"清热止血，润肺理气","treats":"咳血、咳嗽、气喘、咽喉肿痛、肘臂挛痛","catSpec":"郄穴"},
+]}
+];
+
+const MERIDIANS2 = [
+{ id:"LI", name:"手阳明大肠经", cat:"手三阳", catClass:"dot-yang", short:"大肠经", acupoints:20,
+classic:"大肠手阳明之脉，起于大指次指之端，循指上廉，出合谷两骨之间，上入两筋之中，循臂上廉，入肘外廉，上臑外前廉，上肩，出髃骨之前廉，上出于柱骨之会上，下入缺盆，络肺，下膈，属大肠。其支者，从缺盆上颈，贯颊，入下齿中；还出挟口，交人中——左之右，右之左，上挟鼻孔。",
+pathwayFront:"M115,105 L118,108 L125,110 L132,115 L140,120 L145,130 L148,145 L150,160 L155,175 L160,190 L165,200 L170,210 L175,220 L180,230 L185,240 L190,255 L195,270 L200,285 L205,300 L210,310",
+points:[
+{no:4,name:"合谷",pinyin:"Hégǔ",loc:"在手背，第2掌骨桡侧的中点处",anatomy:"皮肤→皮下组织→第一骨间背侧肌→拇收肌。浅层有桡神经浅支，深层有正中神经的指掌侧固有神经。",needling:"直刺0.5~1寸。可灸。孕妇慎用。",func:"镇静止痛，通经活络，清热解表","treats":"头痛、齿痛、目赤肿痛、口眼歪斜、发热、无汗、多汗、经闭、滞产","catSpec:"原穴;四总穴;回阳九针穴"},
+{no:11,name:"曲池",pinyin:"Qūchí",loc:"在肘区，尺泽与肱骨外上髁连线的中点处",anatomy:"皮肤→皮下组织→桡侧腕长伸肌→肱桡肌。浅层有前臂后皮神经，深层有桡神经。",needling:"直刺1~1.5寸。可灸。",func:"清热解表，散风止痒，消肿止痛","treats":"热病、咽喉肿痛、齿痛、目赤痛、瘾疹、上肢不遂、腹痛吐泻","catSpec:"合穴"},
+{no:20,name:"迎香",pinyin:"Yíngxiāng",loc:"在面部，鼻翼外缘中点旁，鼻唇沟中",anatomy:"皮肤→皮下组织→提上唇肌。浅层有眶下神经的分支，深层有面动脉和面静脉。",needling:"斜刺或平刺0.3~0.5寸。不宜灸。",func:"疏散风热，通利鼻窍","treats:"鼻塞、鼻衄、鼻渊、口歪、面痒","catSpec:"手足阳明交会穴"},
+{no:14,name:"臂臑",pinyin:"Bìnào",loc:"在臂部，曲池上7寸，三角肌前缘处",anatomy:"皮肤→皮下组织→三角肌。浅层有臂外侧皮神经，深层有腋神经。",needling:"直刺或向上斜刺0.8~1.5寸。可灸。",func:"清热明目，通经活络","treats:"目疾、瘰疬、肩臂痛","catSpec:""},
+{no:15,name:"肩髃",pinyin:"Jiānyú",loc:"在三角肌区，肩峰外侧缘前端与肱骨大结节之间的凹陷中",anatomy:"皮肤→皮下组织→三角肌→三角肌下囊→冈上肌腱。浅层有锁骨上神经，深层有腋神经。",needling:"直刺或向下斜刺0.8~1.5寸。可灸。",func:"祛风通络，舒筋利节","treats:"肩臂疼痛、上肢不遂、瘾疹","catSpec:"手阳明与阳跷脉交会穴"},
+{no:1,name:"商阳",pinyin:"Shāngyáng",loc:"在手指，食指末节桡侧，指甲根角侧上方0.1寸",anatomy:"有指掌侧固有动脉和静脉网，分布有正中神经的指掌侧固有神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"清热泻火，开窍醒神","treats:"齿痛、咽喉肿痛、热病、昏迷、手指麻木","catSpec:"井穴"},
+]},
+
+{ id:"ST", name:"足阳明胃经", cat:"足三阳", catClass:"dot-yang", short:"胃经", acupoints:45,
+classic:"胃足阳明之脉，起于鼻之交頞中，旁纳太阳之脉，下循鼻外，入上齿中，还出挟口环唇，下交承浆，却循颐后下廉，出大迎，循颊车，上耳前，过客主人，循发际，至额颅。其支者，从大迎前下人迎，循喉咙，入缺盆，下膈，属胃络脾。其直者，从缺盆下乳内廉，下挟脐，入气街中。其支者，起于胃口，下循腹里，下至气街中而合。以下髀关，抵伏兔，下膝膑中，下循胫外廉，下足跗，入中指内间。其支者，下膝三寸而别，下入中指外间。其支者，别跗上，入大指间，出其端。",
+pathwayFront:"M150,50 L150,55 L150,60 L152,65 L155,70 L155,80 L152,90 L150,100 L155,110 L160,120 L165,130 L170,140 L175,150 L180,160 L185,170 L190,180 L185,190 L180,200 L175,210 L170,220 L165,235 L160,250 L160,270 L162,290 L165,310 L168,330 L170,350 L175,370 L180,390 L185,410 L190,430 L195,450",
+points:[
+{no:36,name:"足三里",pinyin:"Zúsānlǐ",loc:"在小腿外侧，犊鼻下3寸，胫骨前嵴外1横指处",anatomy:"皮肤→皮下组织→胫骨前肌→趾长伸肌。浅层有腓肠外侧皮神经，深层有腓深神经。",needling:"直刺1~2寸。可灸。强壮保健要穴。",func:"健脾和胃，扶正培元，通经活络","treats:"胃痛、呕吐、腹胀、泄泻、便秘、虚劳、下肢痿痹","catSpec:"合穴;胃下合穴;四总穴"},
+{no:6,name:"颊车",pinyin:"Jiáchē",loc:"在面部，下颌角前上方1横指，咬肌隆起处",anatomy:"皮肤→皮下组织→咬肌。浅层有耳大神经和面神经下颌缘支，深层有咬肌动脉和静脉。",needling:"直刺0.3~0.5寸，或向地仓透刺。可灸。",func:"通络止痛，祛风清热","treats:"口眼歪斜、齿痛、颊肿、牙关紧闭","catSpec:""},
+{no:25,name:"天枢",pinyin:"Tiānshū",loc:"在腹部，横平脐中，前正中线旁开2寸",anatomy:"皮肤→皮下组织→腹直肌鞘前壁→腹直肌。浅层有第9~11胸神经前支的皮支，深层有腹壁上、下动脉和静脉。",needling:"直刺1~1.5寸。可灸。",func:"调理肠胃，行气活血","treats:"腹痛、腹胀、便秘、泄泻、月经不调","catSpec:"大肠募穴"},
+{no:44,name:"内庭",pinyin:"Nèitíng",loc:"在足背，第2、3趾间，趾蹼缘后方赤白肉际处",anatomy:"皮肤→皮下组织→趾背腱膜。有足背动脉和静脉网，分布有足背内侧皮神经。",needling:"直刺或斜刺0.3~0.5寸。可灸。",func:"清胃泻火，理气止痛","treats:"齿痛、咽喉肿痛、口歪、鼻衄、胃痛、热病、足背肿痛","catSpec:"荥穴"},
+{no:4,name:"地仓",pinyin:"Dìcāng",loc:"在面部，口角旁开0.4寸",anatomy:"皮肤→皮下组织→口轮匝肌→降口角肌。浅层有眶下神经的分支，深层有面动脉和面静脉。",needling:"斜刺或平刺0.5~1寸，可向颊车透刺。可灸。",func:"祛风通络，开关通窍","treats:"口歪、流涎、齿痛、眼睑瞤动","catSpec:"手足阳明与阳跷脉交会穴"},
+{no:40,name:"丰隆",pinyin:"Fēnglóng",loc:"在小腿外侧，外踝尖上8寸，条口外1寸",anatomy:"皮肤→皮下组织→趾长伸肌→踇长伸肌。浅层有腓肠外侧皮神经，深层有腓深神经。",needling:"直刺1~1.5寸。可灸。",func:"化痰祛湿，通经活络","treats:"头痛、眩晕、咳嗽痰多、下肢痿痹","catSpec:"络穴"},
+]},
+
+{ id:"SP", name:"足太阴脾经", cat:"足三阴", catClass:"dot-yin", short:"脾经", acupoints:21,
+classic:"脾足太阴之脉，起于大指之端，循指内侧白肉际，过核骨后，上内踝前廉，上踹内，循胫骨后，交出厥阴之前，上膝股内前廉，入腹，属脾络胃，上膈，挟咽，连舌本，散舌下。其支者，复从胃别，上膈，注心中。",
+pathwayFront:"M190,450 L192,440 L195,430 L198,420 L200,410 L200,400 L198,390 L195,380 L192,370 L190,360 L188,350 L186,340 L184,330 L182,320 L185,305 L188,290 L192,275 L196,260 L200,245 L204,230 L208,215 L212,200",
+points:[
+{no:6,name:"三阴交",pinyin:"Sānyīnjiāo",loc:"在小腿内侧，内踝尖上3寸，胫骨内侧缘后际",anatomy:"皮肤→皮下组织→趾长屈肌→踇长屈肌。浅层有隐神经，深层有胫神经和胫后动脉、静脉。",needling:"直刺1~1.5寸。可灸。孕妇禁针。",func:"健脾益血，调补肝肾，安神助眠","treats:"月经不调、痛经、遗精、阳痿、遗尿、失眠、下肢痿痹","catSpec:"足三阴经交会穴"},
+{no:9,name:"阴陵泉",pinyin:"Yīnlíngquán",loc:"在小腿内侧，胫骨内侧髁下缘与胫骨内侧缘之间的凹陷中",anatomy:"皮肤→皮下组织→半腱肌腱→腓肠肌内侧头。浅层有隐神经，深层有胫神经。",needling:"直刺1~2寸。可灸。",func:"健脾利湿，通利三焦","treats:"腹胀、泄泻、水肿、黄疸、小便不利、膝痛","catSpec:"合穴"},
+{no:10,name:"血海",pinyin:"Xuèhǎi",loc:"在股前区，髌底内侧端上2寸，股内侧肌隆起处",anatomy:"皮肤→皮下组织→股内侧肌。浅层有股神经前皮支，深层有股神经肌支和股动脉。",needling:"直刺1~1.5寸。可灸。",func:"活血调经，祛风止痒","treats:"月经不调、痛经、瘾疹、湿疹、丹毒","catSpec:""},
+{no:1,name:"隐白",pinyin:"Yǐnbái",loc:"在足趾，大趾末节内侧，趾甲根角侧后方0.1寸",anatomy:"有趾背动脉和静脉，分布有腓浅神经的趾背神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"健脾统血，宁心安神","treats:"月经过多、崩漏、便血、尿血、多梦、惊风","catSpec:"井穴"},
+{no:3,name:"太白",pinyin:"Tàibái",loc:"在跖区，第1跖趾关节近端赤白肉际凹陷中",anatomy:"皮肤→皮下组织→踇展肌。浅层有隐神经，深层有足底内侧神经。",needling:"直刺0.5~0.8寸。可灸。",func:"健脾和胃，清热化湿","treats:"胃痛、腹胀、泄泻、便秘、体重节痛","catSpec:"输穴;原穴"},
+]},
+
+{ id:"HT", name:"手少阴心经", cat:"手三阴", catClass:"dot-yin", short:"心经", acupoints:9,
+classic:"心手少阴之脉，起于心中，出属心系，下膈络小肠。其支者，从心系上挟咽，系目系。其直者，复从心系却上肺，下出腋下，下循臑内后廉，行太阴、心主之后，下肘内，循臂内后廉，抵掌后锐骨之端，入掌内后廉，循小指之内，出其端。",
+pathwayFront:"M135,195 L140,190 L145,180 L148,170 L150,160 L155,145 L160,130 L162,115 L165,100 L168,90",
+points:[
+{no:7,name:"神门",pinyin:"Shénmén",loc:"在腕前区，腕掌侧远端横纹尺侧端，尺侧腕屈肌腱的桡侧缘",anatomy:"皮肤→皮下组织→尺侧腕屈肌腱桡侧。浅层有前臂内侧皮神经，深层有尺神经和尺动脉。",needling:"直刺0.3~0.5寸。可灸。",func:"宁心安神，通经活络","treats:"失眠、健忘、心烦、心悸、癫狂、胸胁痛","catSpec:"输穴;原穴"},
+{no:3,name:"少海",pinyin:"Shàohǎi",loc:"在肘前区，横平肘横纹，肱骨内上髁前缘",anatomy:"皮肤→皮下组织→旋前圆肌→肱肌。浅层有前臂内侧皮神经，深层有正中神经。",needling:"直刺0.5~1寸。可灸。",func:"宁心安神，通络止痛","treats:"心痛、肘臂挛痛、头项痛、瘰疬","catSpec:"合穴"},
+{no:5,name:"通里",pinyin:"Tōnglǐ",loc:"在前臂前区，腕掌侧远端横纹上1寸，尺侧腕屈肌腱的桡侧缘",anatomy:"同神门穴",needling:"直刺0.3~0.5寸。可灸。",func:"宁心安神，通经活络","treats:"心悸、怔忡、暴喑、舌强不语、腕臂痛","catSpec:"络穴"},
+{no:9,name:"少冲",pinyin:"Shàochōng",loc:"在手指，小指末节桡侧，指甲根角侧上方0.1寸",anatomy:"有指掌侧固有动脉和静脉网，分布有尺神经的指掌侧固有神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"清热泻火，开窍醒神","treats:"心悸、心痛、热病、昏迷","catSpec:"井穴"},
+]},
+
+{ id:"SI", name:"手太阳小肠经", cat:"手三阳", catClass:"dot-yang", short:"小肠经", acupoints:19,
+classic:"小肠手太阳之脉，起于小指之端，循手外侧上腕，出踝中，直上循臂骨下廉，出肘内侧两骨之间，上循臑外后廉，出肩解，绕肩胛，交肩上，入缺盆，络心，循咽下膈，抵胃属小肠。其支者，从缺盆循颈上颊，至目锐眦，却入耳中。其支者，别颊上䪼，抵鼻，至目内眦，斜络于颧。",
+pathwaySide:"M90,100 L92,105 L95,110 L100,115 L105,120 L110,125 L115,130 L120,135 L125,140 L130,150 L135,160 L138,170 L140,180 L142,190 L140,200",
+points:[
+{no:3,name:"后溪",pinyin:"Hòuxī",loc:"在手内侧，第5掌指关节尺侧近端赤白肉际凹陷中",anatomy:"皮肤→皮下组织→小指展肌。浅层有尺神经手背支，深层有尺神经深支。",needling:"直刺0.5~1寸。可灸。",func:"清心安神，通经活络","treats:"头项强痛、目赤、耳聋、癫狂、疟疾、手指及肘臂挛痛","catSpec:"输穴;八脉交会穴;通督脉"},
+{no:19,name:"听宫",pinyin:"Tīnggōng",loc:"在面部，耳屏正中与下颌骨髁突之间的凹陷中",anatomy:"皮肤→皮下组织→外耳道软骨。浅层有耳颞神经，深层有颞浅动脉和静脉。",needling:"直刺0.5~1寸。可灸。张口取穴。",func:"聪耳开窍，宁心安神","treats:"耳鸣、耳聋、聤耳、齿痛、癫狂","catSpec:"手足少阳与手太阳交会穴"},
+{no:11,name:"天宗",pinyin:"Tiānzōng",loc:"在肩胛区，肩胛冈中点与肩胛骨下角连线上1/3与下2/3交点凹陷中",anatomy:"皮肤→皮下组织→斜方肌→冈下肌。浅层有第4、5胸神经后支，深层有肩胛上神经。",needling:"直刺或斜刺0.5~1寸。可灸。",func:"舒筋活络，理气消肿","treats:"肩胛疼痛、气喘、乳痈","catSpec:""},
+{no:6,name:"养老",pinyin:"Yǎnglǎo",loc:"在前臂后区，腕背横纹上1寸，尺骨小头桡侧凹陷中",anatomy:"皮肤→皮下组织→尺侧腕伸肌腱。浅层有前臂后皮神经，深层有骨间后神经。",needling:"直刺或斜刺0.5~0.8寸。可灸。",func:"清头明目，舒筋活络","treats:"目视不明、肩背肘臂酸痛","catSpec:"郄穴"},
+]},
+
+{ id:"BL", name:"足太阳膀胱经", cat:"足三阳", catClass:"dot-yang", short:"膀胱经", acupoints:67,
+classic:"膀胱足太阳之脉，起于目内眦，上额交巅。其支者，从巅至耳上角。其直者，从巅入络脑，还出别下项，循肩髆内，挟脊抵腰中，入循膂，络肾属膀胱。其支者，从腰中下挟脊贯臀，入腘中。其支者，从髆内左右，别下贯胛，挟脊内，过髀枢，循髀外后廉下合腘中。以下贯踹内，出外踝之后，循京骨，至小指外侧。",
+pathwayBack:"M160,55 L160,65 L160,75 L160,85 L164,95 L168,105 L172,115 L176,125 L180,135 L182,145 L184,155 L184,165 L184,175 L182,185 L180,195 L178,205 L176,215 L174,225 L172,235 L170,250 L168,265 L166,280 L165,300 L165,320 L165,340 L168,360 L172,380 L176,400 L180,420",
+points:[
+{no:40,name:"委中",pinyin:"Wěizhōng",loc:"在膝后区，腘横纹中点",anatomy:"皮肤→皮下组织→腘筋膜→腘窝。浅层有股后皮神经，深层有胫神经和腘动脉、静脉。",needling:"直刺1~1.5寸，或用三棱针点刺出血。可灸。",func:"舒筋活络，清热凉血","treats:"腰痛、下肢痿痹、腹痛吐泻、小便不利、丹毒","catSpec:"合穴;膀胱下合穴;四总穴"},
+{no:1,name:"睛明",pinyin:"Jīngmíng",loc:"在面部，目内眦内上方眶内侧壁凹陷中",anatomy:"皮肤→皮下组织→眼轮匝肌→上泪小管上方。浅层有滑车上、下神经，深层有眼动脉。",needling:"嘱患者闭目，将眼球推向外侧，沿眶内侧壁缓慢直刺0.5~1寸。不宜提插捻转。禁灸。",func:"清热明目，祛风通络","treats:"目赤肿痛、迎风流泪、近视、夜盲、目视不明","catSpec:"手足太阳、足阳明、阴跷、阳跷五脉交会穴"},
+{no:13,name:"肺俞",pinyin:"Fèishū",loc:"在脊柱区，第3胸椎棘突下，后正中线旁开1.5寸",anatomy:"皮肤→皮下组织→斜方肌→菱形肌→竖脊肌。浅层有第3、4胸神经后支，深层有第3肋间动脉和静脉背侧支。",needling:"斜刺0.5~0.8寸。可灸。禁深刺。",func:"宣肺平喘，理气止咳","treats:"咳嗽、气喘、咳血、骨蒸潮热、盗汗","catSpec:"背俞穴"},
+{no:57,name:"承山",pinyin:"Chéngshān",loc:"在小腿后区，腓肠肌两肌腹与肌腱交角处",anatomy:"皮肤→皮下组织→腓肠肌→比目鱼肌。浅层有腓肠内侧皮神经，深层有胫神经。",needling:"直刺1~2寸。可灸。",func:"舒筋活络，理气止痛","treats:"腰腿拘急疼痛、痔疮、便秘","catSpec:""},
+{no:67,name:"至阴",pinyin:"Zhìyīn",loc:"在足趾，小趾末节外侧，趾甲根角侧后方0.1寸",anatomy:"有趾背动脉和静脉网，分布有腓浅神经的趾背神经。",needling:"浅刺0.1寸。可灸。矫正胎位用灸法。",func:"正胎催产，清头明目","treats:"胎位不正、难产、头痛、目痛、鼻塞","catSpec:"井穴"},
+{no:43,name:"膏肓",pinyin:"Gāohuāng",loc:"在脊柱区，第4胸椎棘突下，后正中线旁开3寸",anatomy:"皮肤→皮下组织→斜方肌→菱形肌→竖脊肌。深层有第4肋间动脉和静脉背侧支。",needling:"斜刺0.5~0.8寸。可灸。",func:"补虚益损，理肺止咳","treats:"咳嗽、气喘、肺痨、健忘、遗精、虚劳","catSpec:""},
+]},
+
+{ id:"KI", name:"足少阴肾经", cat:"足三阴", catClass:"dot-yin", short:"肾经", acupoints:27,
+classic:"肾足少阴之脉，起于小指之下，邪走足心，出于然谷之下，循内踝之后，别入跟中，以上踹内，出腘内廉，上股内后廉，贯脊属肾络膀胱。其直者，从肾上贯肝膈，入肺中，循喉咙，挟舌本。其支者，从肺出络心，注胸中。",
+pathwayFront:"M185,455 L185,445 L182,435 L180,425 L175,415 L172,405 L170,395 L168,385 L166,375 L164,365 L162,355 L160,345 L158,330 L160,310 L164,290 L168,270 L172,250 L176,230 L180,215",
+points:[
+{no:1,name:"涌泉",pinyin:"Yǒngquán",loc:"在足底，屈足卷趾时足心最凹陷处",anatomy:"皮肤→皮下组织→跖腱膜→趾短屈肌→骨间跖侧肌。浅层有足底内侧神经，深层有足底外侧神经。",needling:"直刺0.5~1寸。可灸。",func:"开窍苏厥，滋肾清热","treats:"昏厥、中暑、小儿惊风、头痛、头晕、失眠、咽喉肿痛","catSpec:"井穴"},
+{no:3,name:"太溪",pinyin:"Tàixī",loc:"在踝区，内踝尖与跟腱之间的凹陷中",anatomy:"皮肤→皮下组织→踇长屈肌腱与跟腱之间。浅层有隐神经，深层有胫神经和胫后动脉、静脉。",needling:"直刺0.5~1寸。可灸。",func:"滋阴补肾，调理冲任","treats:"月经不调、遗精、阳痿、失眠、健忘、咽喉干痛、齿痛、耳聋","catSpec:"输穴;原穴"},
+{no:6,name:"照海",pinyin:"Zhàohǎi",loc:"在踝区，内踝尖下1寸，内踝下缘边际凹陷中",anatomy:"皮肤→皮下组织→踇展肌。浅层有隐神经，深层有足底内侧神经。",needling:"直刺0.5~0.8寸。可灸。",func:"滋阴清热，宁心安神","treats:"失眠、咽喉干痛、月经不调、痛经、便秘","catSpec:"八脉交会穴;通阴跷脉"},
+{no:7,name:"复溜",pinyin:"Fùliū",loc:"在小腿内侧，太溪直上2寸，跟腱的前方",anatomy:"皮肤→皮下组织→踇长屈肌。浅层有隐神经，深层有胫神经。",needling:"直刺0.6~1寸。可灸。",func:"补肾利水，滋阴清热","treats:"水肿、盗汗、热病无汗、腹胀、泄泻","catSpec:"经穴"},
+]},
+
+{ id:"PC", name:"手厥阴心包经", cat:"手三阴", catClass:"dot-yin", short:"心包经", acupoints:9,
+classic:"心主手厥阴心包络之脉，起于胸中，出属心包络，下膈，历络三焦。其支者，循胸出胁，下腋三寸，上抵腋下，循臑内，行太阴少阴之间，入肘中，下臂行两筋之间，入掌中，循中指出其端。其支者，别掌中，循小指次指出其端。",
+pathwayFront:"M180,190 L178,185 L175,178 L172,170 L168,162 L165,152 L162,140 L160,130 L158,120 L155,110 L152,100",
+points:[
+{no:6,name:"内关",pinyin:"Nèiguān",loc:"在前臂前区，腕掌侧远端横纹上2寸，掌长肌腱与桡侧腕屈肌腱之间",anatomy:"皮肤→皮下组织→掌长肌腱与桡侧腕屈肌腱之间→指浅屈肌→指深屈肌。浅层有前臂内侧皮神经，深层有正中神经。",needling:"直刺0.5~1寸。可灸。",func:"宁心安神，和胃降逆，理气止痛","treats:"心痛、心悸、胸闷、胃痛、呕吐、失眠、偏头痛","catSpec:"络穴;八脉交会穴;通阴维脉"},
+{no:9,name:"中冲",pinyin:"Zhōngchōng",loc:"在手指，中指末端最高点",anatomy:"有指掌侧固有动脉和静脉网，分布有正中神经的指掌侧固有神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"清热开窍，苏厥醒神","treats:"昏迷、中暑、热病、小儿夜啼、舌强肿痛","catSpec:"井穴"},
+{no:3,name:"曲泽",pinyin:"Qūzé",loc:"在肘前区，肘横纹上，肱二头肌腱的尺侧缘凹陷中",anatomy:"皮肤→皮下组织→肱二头肌腱。浅层有前臂内侧皮神经，深层有正中神经和肱动脉。",needling:"直刺1~1.5寸，或点刺出血。可灸。",func:"清热宁心，降逆止呕","treats:"心痛、心悸、胃痛、呕吐、泄泻、肘臂挛痛","catSpec:"合穴"},
+{no:7,name:"大陵",pinyin:"Dàlíng",loc:"在腕前区，腕掌侧远端横纹中点，掌长肌腱与桡侧腕屈肌腱之间",anatomy:"同内关",needling:"直刺0.3~0.5寸。可灸。",func:"宁心安神，宽胸和胃","treats:"心痛、心悸、胃痛、呕吐、癫狂、疮疡","catSpec:"输穴;原穴"},
+{no:8,name:"劳宫",pinyin:"Láogōng",loc:"在掌区，横平第3掌指关节近端，第2、3掌骨之间偏第3掌骨",anatomy:"皮肤→皮下组织→掌腱膜→指浅屈肌腱→指深屈肌腱。浅层有正中神经的掌支，深层有指掌侧总动脉。",needling:"直刺0.3~0.5寸。可灸。",func:"清心泻火，开窍安神","treats:"口疮、口臭、中风昏迷、中暑、心痛","catSpec:"荥穴"},
+]},
+
+{ id:"TE", name:"手少阳三焦经", cat:"手三阳", catClass:"dot-yang", short:"三焦经", acupoints:23,
+classic:"三焦手少阳之脉，起于小指次指之端，上出两指之间，循手表腕，出臂外两骨之间，上贯肘，循臑外上肩，而交出足少阳之后，入缺盆，布膻中，散络心包，下膈，遍属三焦。其支者，从膻中上出缺盆，上项，系耳后，直上出耳上角，以屈下颊至䪼。其支者，从耳后入耳中，出走耳前，过客主人前，交颊，至目锐眦。",
+pathwaySide:"M90,95 L92,100 L95,105 L100,108 L105,110 L110,115 L115,122 L120,130 L125,140 L130,148 L135,155 L140,160 L145,168 L148,175 L150,180",
+points:[
+{no:5,name:"外关",pinyin:"Wàiguān",loc:"在前臂后区，腕背侧远端横纹上2寸，尺骨与桡骨间隙中点",anatomy:"皮肤→皮下组织→指伸肌→骨间后神经和动脉。浅层有前臂后皮神经，深层有骨间后神经。",needling:"直刺0.5~1寸。可灸。",func:"清热解表，通经活络","treats:"热病、头痛、目赤肿痛、耳鸣耳聋、胁痛、上肢痿痹","catSpec:"络穴;八脉交会穴;通阳维脉"},
+{no:6,name:"支沟",pinyin:"Zhīgōu",loc:"在前臂后区，腕背侧远端横纹上3寸，尺骨与桡骨间隙中点",anatomy:"同外关",needling:"直刺0.5~1寸。可灸。",func:"清利三焦，通腑降逆","treats:"便秘、胁肋痛、耳鸣耳聋、暴喑","catSpec:"经穴"},
+{no:21,name:"耳门",pinyin:"Ěrmén",loc:"在耳区，耳屏上切迹与下颌骨髁突之间的凹陷中",anatomy:"皮肤→皮下组织→腮腺。浅层有耳颞神经，深层有颞浅动脉和静脉。",needling:"直刺0.5~1寸。可灸。张口取穴。",func:"聪耳开窍，清热散风","treats:"耳鸣、耳聋、聤耳、齿痛","catSpec:""},
+{no:1,name:"关冲",pinyin:"Guānchōng",loc:"在手指，第4指末节尺侧，指甲根角侧上方0.1寸",anatomy:"有指掌侧固有动脉和静脉网，分布有尺神经的指掌侧固有神经。",needling:"浅刺0.1寸，或点刺出血。可灸。",func:"清热解表，开窍苏厥","treats:"头痛、目赤、耳鸣、咽喉肿痛、热病、中暑","catSpec:"井穴"},
+]},
+
+{ id:"GB", name:"足少阳胆经", cat:"足三阳", catClass:"dot-yang", short:"胆经", acupoints:44,
+classic:"胆足少阳之脉，起于目锐眦，上抵头角，下耳后，循颈，行手少阳之前，至肩上，却交出手少阳之后，入缺盆。其支者，从耳后入耳中，出走耳前，至目锐眦后。其支者，别锐眦，下大迎，合于手少阳，抵于䪼，下加颊车，下颈合缺盆。以下胸中，贯膈络肝属胆，循胁里，出气街，绕毛际，横入髀厌中。其直者，从缺盆下腋，循胸过季胁，下合髀厌中。以下循髀阳，出膝外廉，下外辅骨之前，直下抵绝骨之端，下出外踝之前，循足跗上，入小指次指之间。其支者，别跗上，入大指之间，循大指歧骨内出其端，还贯爪甲，出三毛。",
+pathwaySide:"M125,55 L130,60 L135,65 L140,70 L145,75 L148,85 L152,95 L156,105 L160,115 L165,125 L170,135 L175,145 L180,155 L185,165 L190,175 L195,185 L200,195 L205,205 L210,215 L215,225 L220,235 L222,245 L224,255 L226,265 L228,275 L230,285 L230,300 L230,320 L228,340 L225,360 L222,380 L218,400 L215,420 L212,440 L210,455",
+points:[
+{no:34,name:"阳陵泉",pinyin:"Yánglíngquán",loc:"在小腿外侧，腓骨头前下方凹陷中",anatomy:"皮肤→皮下组织→腓骨长肌→趾长伸肌。浅层有腓肠外侧皮神经，深层有腓深神经。",needling:"直刺1~1.5寸。可灸。",func:"疏肝利胆，舒筋活络","treats:"胁痛、口苦、黄疸、呕吐、下肢痿痹","catSpec:"合穴;胆下合穴;八会穴之筋会"},
+{no:20,name:"风池",pinyin:"Fēngchí",loc:"在颈后区，枕骨之下，胸锁乳突肌上端与斜方肌上端之间的凹陷中",anatomy:"皮肤→皮下组织→斜方肌→头夹肌→头半棘肌。浅层有枕小神经，深层有枕大神经。",needling:"向鼻尖方向斜刺0.8~1.2寸，或平刺透风府。可灸。",func:"祛风解表，清头明目，醒脑开窍","treats:"头痛、眩晕、目赤肿痛、鼻渊、感冒、颈项强痛","catSpec:"手足少阳与阳维脉交会穴"},
+{no:39,name:"悬钟",pinyin:"Xuánzhōng",loc:"在小腿外侧，外踝尖上3寸，腓骨前缘",anatomy:"皮肤→皮下组织→趾长伸肌。浅层有腓肠外侧皮神经，深层有腓深神经。",needling:"直刺0.5~1寸。可灸。",func:"平肝熄风，舒筋活络","treats:"颈项强痛、偏头痛、胁痛、下肢痿痹","catSpec:"八会穴之髓会"},
+{no:41,name:"足临泣",pinyin:"Zúlínyǐ",loc:"在足背，第4、5跖骨底结合部的前方，第5趾长伸肌腱外侧凹陷中",anatomy:"皮肤→皮下组织→趾长伸肌腱。有足背动脉和静脉网，分布有足背中间皮神经。",needling:"直刺0.5~0.8寸。可灸。",func:"疏肝利胆，通经活络","treats:"偏头痛、目赤肿痛、胁痛、足跗肿痛","catSpec:"输穴;八脉交会穴;通带脉"},
+{no:30,name:"环跳",pinyin:"Huántiào",loc:"在臀区，股骨大转子最凸点与骶管裂孔连线的外1/3与内2/3交点处",anatomy:"皮肤→皮下组织→臀大肌→坐骨神经。浅层有臀上皮神经，深层有坐骨神经。",needling:"直刺2~3寸。可灸。",func:"祛风除湿，舒筋活络","treats:"腰腿痛、下肢痿痹、半身不遂","catSpec:"足少阳与足太阳交会穴"},
+]},
+
+{ id:"LR", name:"足厥阴肝经", cat:"足三阴", catClass:"dot-yin", short:"肝经", acupoints:14,
+classic:"肝足厥阴之脉，起于大指丛毛之际，上循足跗上廉，去内踝一寸，上踝八寸，交出太阴之后，上腘内廉，循股阴入毛中，过阴器，抵小腹，挟胃属肝络胆，上贯膈，布胁肋，循喉咙之后，上入颃颡，连目系，上出额，与督脉会于巅。其支者，从目系下颊里，环唇内。其支者，复从肝别贯膈，上注肺。",
+pathwayFront:"M195,450 L195,440 L198,430 L200,420 L205,410 L208,400 L212,390 L215,380 L218,365 L222,350 L222,335 L222,315 L220,295 L218,280 L215,265 L212,250 L210,235 L208,220 L206,205",
+points:[
+{no:3,name:"太冲",pinyin:"Tàichōng",loc:"在足背，第1、2跖骨间，跖骨底结合部前方凹陷中",anatomy:"皮肤→皮下组织→第1骨间背侧肌。浅层有腓深神经，深层有足背动脉。",needling:"直刺0.5~1寸。可灸。",func:"平肝熄风，疏肝理气，通经活络","treats:"头痛、眩晕、目赤肿痛、胁痛、月经不调、小儿惊风","catSpec:"输穴;原穴"},
+{no:2,name:"行间",pinyin:"Xíngjiān",loc:"在足背，第1、2趾间，趾蹼缘后方赤白肉际处",anatomy:"有趾背动脉和静脉网，分布有腓深神经的趾背神经。",needling:"直刺0.5~0.8寸。可灸。",func:"清肝泻火，凉血明目","treats:"头痛、目赤肿痛、胁痛、月经不调、小便不利","catSpec:"荥穴"},
+{no:14,name:"期门",pinyin:"Qīmén",loc:"在胸部，第6肋间隙，前正中线旁开4寸",anatomy:"皮肤→皮下组织→胸大肌→腹外斜肌→肋间肌。浅层有第6肋间神经前支，深层有第6肋间动脉和静脉。",needling:"斜刺0.5~0.8寸。禁深刺。可灸。",func:"疏肝理气，活血化瘀","treats:"胸胁胀痛、腹胀、呕吐、乳痈","catSpec:"肝募穴;足厥阴与阴维脉交会穴"},
+{no:8,name:"曲泉",pinyin:"Qūquán",loc:"在膝部，腘横纹内侧端，半腱肌肌腱内缘凹陷中",anatomy:"皮肤→皮下组织→半腱肌腱→腓肠肌内侧头。浅层有隐神经，深层有胫神经。",needling:"直刺1~1.5寸。可灸。",func:"疏肝理气，调经止带","treats:"月经不调、痛经、小便不利、膝髌肿痛","catSpec:"合穴"},
+]},
+
+{ id:"CV", name:"任脉", cat:"任督二脉", catClass:"dot-ren", short:"任脉", acupoints:24,
+classic:"任脉者，起于中极之下，以上毛际，循腹里上关元，至咽喉，上颐循面入目。",
+pathwayFront:"M160,460 L160,440 L160,420 L160,400 L160,380 L160,360 L160,345 L160,330 L160,315 L160,300 L160,285 L160,270 L160,255 L160,240 L160,225 L160,210 L160,195 L160,180",
+points:[
+{no:4,name:"关元",pinyin:"Guānyuán",loc:"在下腹部，脐中下3寸，前正中线上",anatomy:"皮肤→皮下组织→腹白线→腹横筋膜。浅层有第12胸神经和第1腰神经前支的皮支，深层有腹壁下动脉和静脉。",needling:"直刺1~1.5寸。可灸。孕妇慎用。",func:"培补元气，温肾固精","treats:"遗精、阳痿、月经不调、痛经、遗尿、泄泻、虚劳","catSpec:"小肠募穴;任脉与足三阴经交会穴"},
+{no:6,name:"气海",pinyin:"Qìhǎi",loc:"在下腹部，脐中下1.5寸，前正中线上",anatomy:"皮肤→皮下组织→腹白线。浅层有第11胸神经前支的皮支，深层有腹壁下动脉和静脉。",needling:"直刺1~1.5寸。可灸。",func:"益气助阳，调经固精","treats:"虚脱、腹痛、泄泻、遗精、月经不调","catSpec:"肓之原穴"},
+{no:12,name:"中脘",pinyin:"Zhōngwǎn",loc:"在上腹部，脐中上4寸，前正中线上",anatomy:"皮肤→皮下组织→腹白线→腹横筋膜。浅层有第7、8胸神经前支的皮支，深层有腹壁上动脉和静脉。",needling:"直刺1~1.5寸。可灸。",func:"健脾和胃，降逆止呕","treats:"胃痛、呕吐、腹胀、泄泻、黄疸","catSpec:"胃募穴;八会穴之腑会"},
+{no:17,name:"膻中",pinyin:"Dànzhōng",loc:"在胸部，横平第4肋间隙，前正中线上",anatomy:"皮肤→皮下组织→胸骨。浅层有第4肋间神经前皮支，深层有胸廓内动脉和静脉。",needling:"平刺0.3~0.5寸。可灸。",func:"宽胸理气，止咳平喘","treats:"胸闷、咳嗽、气喘、心悸、乳少","catSpec:"心包募穴;八会穴之气会"},
+{no:8,name:"神阙",pinyin:"Shénquē",loc:"在脐区，脐中央",anatomy:"皮肤→皮下组织→腹白线。浅层有第10胸神经前支的皮支，深层有腹壁上、下动脉和静脉的吻合支。",needling:"禁针。宜灸。",func:"回阳固脱，健运脾胃","treats:"虚脱、腹痛、泄泻、脱肛、水肿","catSpec:""},
+]},
+
+{ id:"GV", name:"督脉", cat:"任督二脉", catClass:"dot-du", short:"督脉", acupoints:28,
+classic:"督脉者，起于下极之俞，并于脊里，上至风府，入属于脑，上巅循额至鼻柱。",
+pathwayBack:"M160,450 L160,430 L160,410 L160,390 L160,370 L160,350 L160,320 L160,290 L162,260 L164,230 L166,200 L168,170 L168,140 L166,110 L162,80 L158,55 L154,40 L150,30",
+points:[
+{no:4,name:"命门",pinyin:"Mìngmén",loc:"在脊柱区，第2腰椎棘突下凹陷中",anatomy:"皮肤→皮下组织→棘上韧带→棘间韧带。浅层有腰神经后支，深层有腰动脉和静脉的后支。",needling:"直刺0.5~1寸。可灸。",func:"温肾壮阳，强腰固精","treats:"腰痛、遗精、阳痿、月经不调、泄泻","catSpec:""},
+{no:14,name:"大椎",pinyin:"Dàzhuī",loc:"在脊柱区，第7颈椎棘突下凹陷中",anatomy:"皮肤→皮下组织→棘上韧带→棘间韧带。浅层有第8颈神经后支，深层有颈横动脉和静脉。",needling:"直刺0.5~1寸。可灸。",func:"清热解表，截疟定惊","treats:"热病、咳嗽、气喘、项强、肩背痛、风疹","catSpec:"手足三阳与督脉交会穴"},
+{no:20,name:"百会",pinyin:"Bǎihuì",loc:"在头部，前发际正中直上5寸",anatomy:"皮肤→皮下组织→帽状腱膜→腱膜下疏松组织。浅层有枕大神经和额神经的吻合支，深层有颞浅动脉和静脉的吻合网。",needling:"平刺0.5~0.8寸。可灸。",func:"升阳举陷，醒脑开窍","treats:"头痛、眩晕、脱肛、胃下垂、中风失语","catSpec:"手足三阳与督脉交会穴"},
+{no:16,name:"风府",pinyin:"Fēngfǔ",loc:"在颈后区，枕外隆凸直下，两侧斜方肌之间凹陷中",anatomy:"皮肤→皮下组织→项韧带→黄韧带。深层有枕大神经和枕动脉。",needling:"伏案正坐，头微前倾，向下颌方向缓慢刺入0.5~1寸。不可深刺。禁灸。",func:"祛风散寒，醒脑开窍","treats:"头痛、项强、眩晕、中风、癫狂","catSpec:"督脉与阳维脉交会穴"},
+{no:26,name:"水沟",pinyin:"Shuǐgōu",loc:"在面部，人中沟的上1/3与中1/3交点处",anatomy:"皮肤→皮下组织→口轮匝肌。浅层有眶下神经的分支，深层有面动脉。",needling:"向上斜刺0.3~0.5寸，或用指甲掐按。可灸。",func:"开窍苏厥，清热祛风","treats:"昏迷、晕厥、中暑、口歪、牙关紧闭","catSpec:"督脉与手足阳明交会穴"},
+]}
+];
+
+// Merge all meridians
+const ALL_MERIDIANS = MERIDIANS.concat(MERIDIANS2);
+
+// ═══════════ RENDER ═══════════
+let currentMer = ALL_MERIDIANS[0];
+
+function buildSidebar(){
+const list=document.getElementById("merList");
+const cats={};
+ALL_MERIDIANS.forEach(m=>{if(!cats[m.cat])cats[m.cat]=[];cats[m.cat].push(m);});
+let html="";
+for(const[cat,mers]of Object.entries(cats)){
+html+=`<div class="mer-cat">${cat}</div>`;
+mers.forEach(m=>{
+html+=`<div class="mer-item ${m.catClass} ${m.id===currentMer.id?'active':''}" onclick="selectMeridian('${m.id}')" data-id="${m.id}">
+<span class="dot ${m.catClass}"></span>${m.name}<span style="color:var(--t2);font-size:.75rem;margin-left:auto">${m.acupoints}穴</span></div>`;
+});
+}
+list.innerHTML=html;
+}
+
+function selectMeridian(id){
+currentMer=ALL_MERIDIANS.find(m=>m.id===id);
+document.getElementById("merTitle").textContent=currentMer.name;
+document.getElementById("merBadge").textContent=currentMer.cat;
+// Update active state
+document.querySelectorAll(".mer-item").forEach(el=>el.classList.remove("active"));
+document.querySelector(`.mer-item[data-id="${id}"]`)?.classList.add("active");
+renderMain();
+if(window.innerWidth<768)document.querySelector(".main-scroll").scrollTop=0;
+}
+
+function renderMain(){
+const m=currentMer;
+let html="";
+
+// Classic text
+html+=`<div class="classic-box"><h3>📜 《灵枢·经脉》循行原文</h3><p>${m.classic}</p></div>`;
+
+// Body maps
+html+=`<div class="map-section">`;
+html+=`<div class="map-panel"><h4>体表循行路线示意</h4>${buildSVG(m)}</div>`;
+html+=`<div class="map-panel"><h4>📊 穴位统计</h4>
+<div style="display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
+<div style="text-align:center"><div style="font-size:2rem;font-weight:800;color:var(--pri)">${m.acupoints}</div><div style="font-size:.8rem;color:var(--t2)">总穴位数</div></div>
+<div style="text-align:center"><div style="font-size:2rem;font-weight:800;color:var(--ac)">${m.points?m.points.length:0}</div><div style="font-size:.8rem;color:var(--t2)">重点穴位</div></div>
+</div></div>`;
+html+=`</div>`;
+
+// Points grid
+if(m.points&&m.points.length>0){
+html+=`<div class="section-title">📍 重点穴位 (${m.points.length}穴)</div><div class="pt-grid">`;
+m.points.forEach(p=>{
+const specTags=p.catSpec?p.catSpec.split(";").filter(Boolean).map(t=>`<span class="pt-tag special">${t.trim()}</span>`).join(""):"";
+html+=`<div class="pt-card" onclick="openPointDetail('${m.id}','${p.name}')">
+<div class="pt-name">${p.no}. ${p.name} <span style="font-size:.8rem;font-weight:400;color:var(--t2)">${p.pinyin}</span></div>
+<div class="pt-loc">📍 ${p.loc}</div>
+<div class="pt-tags">${specTags}</div>
+</div>`;
+});
+html+=`</div>`;
+}
+
+document.getElementById("mainScroll").innerHTML=html;
+}
+
+function buildSVG(m){
+const w=280,h=480;
+let svg=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="max-width:280px">`;
+
+// Body outline (simplified front view)
+svg+=`<ellipse cx="140" cy="55" rx="30" ry="35" fill="none" stroke="#ddd" stroke-width="1.5"/>`; // head
+svg+=`<line x1="110" y1="85" x2="80" y2="130" stroke="#ddd" stroke-width="1"/>`; // left arm outline
+svg+=`<line x1="170" y1="85" x2="200" y2="130" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<line x1="80" y1="130" x2="70" y2="190" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<line x1="200" y1="130" x2="210" y2="190" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<line x1="70" y1="190" x2="55" y2="195" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<line x1="210" y1="190" x2="225" y2="195" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<rect x="105" y="85" width="70" height="200" rx="20" fill="none" stroke="#ddd" stroke-width="1.5"/>`; // torso
+svg+=`<line x1="105" y1="200" x2="95" y2="350" stroke="#ddd" stroke-width="1.2"/>`; // left leg
+svg+=`<line x1="175" y1="200" x2="185" y2="350" stroke="#ddd" stroke-width="1.2"/>`;
+svg+=`<line x1="95" y1="350" x2="90" y2="450" stroke="#ddd" stroke-width="1.2"/>`;
+svg+=`<line x1="185" y1="350" x2="190" y2="450" stroke="#ddd" stroke-width="1.2"/>`;
+// Feet
+svg+=`<ellipse cx="88" cy="455" rx="12" ry="5" fill="none" stroke="#ddd" stroke-width="1"/>`;
+svg+=`<ellipse cx="192" cy="455" rx="12" ry="5" fill="none" stroke="#ddd" stroke-width="1"/>`;
+
+// Meridian pathway
+const color=m.catClass==="dot-yin"?"#B53A3A":"#3A7BB5";
+if(m.pathwayFront){
+svg+=`<polyline points="${m.pathwayFront}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>`;
+// Add dots at key points
+const pts=m.pathwayFront.split(" ");
+pts.forEach((pt,i)=>{
+if(i%4===0){
+const[px,py]=pt.split(",");
+svg+=`<circle cx="${px}" cy="${py}" r="3" fill="${color}" opacity="0.7"/>`;
+}
+});
+}
+if(m.pathwaySide){
+svg+=`<polyline points="${m.pathwaySide}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>`;
+}
+
+// Labels
+svg+=`<text x="140" y="18" text-anchor="middle" font-size="11" fill="${color}" font-weight="700">${m.name}</text>`;
+svg+=`<text x="140" y="475" text-anchor="middle" font-size="9" fill="#aaa">${m.short} · ${m.acupoints}穴</text>`;
+
+svg+=`</svg>`;
+return svg;
+}
+
+function openPointDetail(merId,ptName){
+const mer=ALL_MERIDIANS.find(m=>m.id===merId);
+const pt=mer.points.find(p=>p.name===ptName);
+if(!pt)return;
+
+const modal=document.getElementById("modal");
+document.getElementById("modalTitle").innerHTML=`${mer.name} · ${pt.no}. ${pt.name} <span style="font-size:.85rem;font-weight:400;color:var(--t2)">${pt.pinyin}</span>`;
+
+let body=`<div class="modal-section"><h4>📍 定位</h4><p>${pt.loc}</p></div>`;
+body+=`<div class="modal-section"><h4>🔬 局部解剖</h4><p>${pt.anatomy}</p></div>`;
+body+=`<div class="modal-section"><h4>💉 针刺要点</h4><p>${pt.needling}</p></div>`;
+body+=`<div class="modal-section"><h4>⚡ 穴位作用</h4><p>${pt.func}</p></div>`;
+body+=`<div class="modal-section"><h4>🏥 主治疾病</h4><p>${pt.treats}</p></div>`;
+if(pt.catSpec){
+body+=`<div class="modal-section"><h4>🏷️ 穴位分类</h4><p>${pt.catSpec.split(";").join(" · ")}</p></div>`;
+}
+
+document.getElementById("modalBody").innerHTML=body;
+modal.classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+function filterMeridians(){
+const q=document.getElementById("searchInput").value.toLowerCase();
+document.querySelectorAll(".mer-item").forEach(el=>{
+const name=el.textContent.toLowerCase();
+const mer=ALL_MERIDIANS.find(m=>m.id===el.dataset.id);
+let match=name.includes(q);
+if(mer&&mer.points){
+match=match||mer.points.some(p=>p.name.toLowerCase().includes(q)||p.pinyin.toLowerCase().includes(q)||p.treats.includes(q));
+}
+el.style.display=match?"flex":"none";
+});
+// Also show/hide category headers
+document.querySelectorAll(".mer-cat").forEach(cat=>{
+let hasVisible=false;
+let next=cat.nextElementSibling;
+while(next&&next.classList.contains("mer-item")){
+if(next.style.display!=="none"){hasVisible=true;break;}
+next=next.nextElementSibling;
+}
+cat.style.display=hasVisible?"block":"none";
+});
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeModal();
+if(e.ctrlKey||e.metaKey)return;
+const idx=ALL_MERIDIANS.indexOf(currentMer);
+if(e.key==="ArrowDown"||e.key==="j"){e.preventDefault();const next=ALL_MERIDIANS[(idx+1)%ALL_MERIDIANS.length];selectMeridian(next.id);document.querySelector(".mer-item.active")?.scrollIntoView({block:"nearest"});}
+if(e.key==="ArrowUp"||e.key==="k"){e.preventDefault();const prev=ALL_MERIDIANS[(idx-1+ALL_MERIDIANS.length)%ALL_MERIDIANS.length];selectMeridian(prev.id);document.querySelector(".mer-item.active")?.scrollIntoView({block:"nearest"});}
+});
+
+// Init
+buildSidebar();
+renderMain();
+</script>
+</body>
+</html>
